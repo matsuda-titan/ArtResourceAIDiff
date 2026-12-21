@@ -1,0 +1,32 @@
+name: update-feed
+on:
+  push:
+    branches: [main]
+    paths: [data.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: update-feed
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/make_feed.py
+      - name: Commit feed and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add feed.xml feed-state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "フィードを更新"
+          git pull --rebase
+          git push
+          # GITHUB_TOKEN の push では Pages が再ビルドされないので明示的に依頼する
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

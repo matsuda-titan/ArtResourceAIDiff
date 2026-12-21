@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>生成AIモデルくらべ 更新情報</title>
+    <link>https://matsuda-titan.github.io/ArtResourceAIDiff/</link>
+    <description>モデルの追加・削除・料金変更</description>
+    <language>ja</language>
+    <item>
+      <title>更新フィードを開始しました</title>
+      <link>https://matsuda-titan.github.io/ArtResourceAIDiff/</link>
+      <description>現在 58 モデルを掲載しています。</description>
+      <pubDate>Mon, 21 Dec 2026 10:00:33 +0000</pubDate>
+      <guid isPermaLink="false">20261221T100033209032Z</guid>
+    </item>
+  </channel>
+</rss>
