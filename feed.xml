@@ -6,6 +6,13 @@
     <description>モデルの追加・削除・料金変更</description>
     <language>ja</language>
     <item>
+      <title>【テスト】通知の確認</title>
+      <link>https://matsuda-titan.github.io/ArtResourceAIDiff/</link>
+      <description>RSSの受信テストです。モデルの情報は変わっていません。</description>
+      <pubDate>Mon, 21 Dec 2026 10:06:02 +0000</pubDate>
+      <guid isPermaLink="false">20261221T100602553145Z</guid>
+    </item>
+    <item>
       <title>更新フィードを開始しました</title>
       <link>https://matsuda-titan.github.io/ArtResourceAIDiff/</link>
       <description>現在 58 モデルを掲載しています。</description>
