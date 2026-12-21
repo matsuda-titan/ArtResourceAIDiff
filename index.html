@@ -2,33 +2,86 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>画像生成AI おすすめ5選 早見表</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成AIモデルくらべ</title>
+<meta name="claude:search" content="画像・3D・動画・読み上げ・音楽・効果音の生成AIモデルを、料金、特徴、公開状況、API対応で比べる一覧表。ジャンル切り替え、名前や特徴の検索、安い順や新しい順の並べ替えができる。">
 <style>
-:root{color-scheme:light dark}
-body{font-family:system-ui,sans-serif;margin:0 auto;max-width:960px;padding:24px 16px;line-height:1.6}
-h1{font-size:1.4rem}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:720px}
-th,td{border:1px solid #8886;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#8882;white-space:nowrap}
-p{font-size:.85rem;opacity:.75}
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--sub:#73716a;--line:#e3e1d9;--acc:#2f5d50}
+@media(prefers-color-scheme:dark){:root{--bg:#171715;--card:#22221f;--ink:#eeece6;--sub:#9b988e;--line:#35342f;--acc:#7fb9a7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<h1>画像生成AI おすすめ5選 早見表</h1>
-<div class="wrap">
-<table>
-<thead><tr><th>区分</th><th>モデル名</th><th>特徴</th><th>コスト</th><th>お題1</th><th>お題2</th><th>お題3</th></tr></thead>
-<tbody>
-<tr><td>普段使い</td><td>FLUX 3.1 Image</td><td>安くて速い。部分修正できる</td><td>約$0.015〜0.03/枚</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>普段使い</td><td>Muse Image 2</td><td>最安級。生成と編集(評価は暫定)</td><td>約$0.01/枚(API)</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>複雑な指示</td><td>Nano Banana 3</td><td>レイヤー分割、透過、部分編集</td><td>約$0.034/枚(1K)</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>複雑な指示</td><td>Ideogram 4.6</td><td>ポスターや看板の文字入れ</td><td>約$0.03〜0.10/枚</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>じっくり重め</td><td>GPT Image 2.6 Sunburst</td><td>複雑なデザインと繰り返し修正</td><td>約$0.02〜0.21/枚</td><td>—</td><td>—</td><td>—</td></tr>
-</tbody>
-</table>
-</div>
-<p>暫定版。料金は2026/12/18時点の目安。出力は未検証。お題の比較画像は準備中です。</p>
+<style>
+header{padding:20px 16px 12px}
+h1{font-size:22px;margin:0 0 2px}
+header p{margin:0;color:var(--sub);font-size:13px}
+.bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bar button,.bar input,.bar select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.bar button{cursor:pointer}
+.bar button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.bar input{flex:1;min-width:140px}
+</style>
+<header>
+<h1>生成AIモデルくらべ</h1>
+<p>画像・3D・動画・読み上げ・音楽・効果音の生成AIを、コストと特徴で。料金は2026年12月18日時点の目安で、経路やプランで変わります（比較サイトや各社情報から収集、実際に試した評価ではありません）。API列は、公式API＝提供元が公開／他社経由で可＝fal等では使えるが公式APIは未確認／GUIのみ＝画面からのみ。</p>
+<p>おすすめ度は、品質（Artificial Analysisの人の投票）35%・コスト25%・使いやすさ（公式API、公開状況）25%・新しさ15%で計算した点数を、同じジャンルの中で順位づけしたものです（Claudeの目安。試した評価ではありません）。投票データがないものは、品質をClaudeの見立てで置いて「暫定」と表示します（画像・動画は★3が上限）。3Dと効果音には投票データがありません。音楽の投票順位は、歌つき部門での順位です。投票は毎日の更新で見直します。</p>
+<p id="note" hidden>「安い順」は、音楽と効果音の種類ごとに並びます。単価の単位はコスト欄の下に書いてあります。</p>
+<div class="bar" id="tabs"><button aria-selected="true">画像</button><button>3D</button><button>動画</button><button>読み上げ</button><button>音楽・効果音</button></div>
+<div class="bar"><input id="q" placeholder="検索（例: 文字、ローカル）"><select id="sort"><option value="">おすすめ度順</option><option value="cheap">安い順</option><option value="new">新しい順</option></select></div>
+</header>
+<style>
+#wrap{overflow-x:auto;border-top:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;min-width:1240px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;background:var(--card);font-size:13.5px}
+thead th{font-size:12px;color:var(--sub);font-weight:500;background:var(--bg)}
+th:first-child,td:first-child{position:sticky;left:0;width:132px;min-width:132px;border-right:1px solid var(--line);z-index:1}
+td:first-child a{color:var(--acc);font-weight:600}
+td small{display:block;color:var(--sub);font-size:11.5px}
+#empty{padding:24px 16px;color:var(--sub)}
+</style>
+<div id="wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div id="empty" hidden></div>
+<script>
+let rows=[],cat='画像';
+const KINDS=['音楽','効果音'];
+const $=s=>document.querySelector(s);
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+function cols(){
+ const c=[['おすすめ度','160px'],['コスト','210px'],['特徴',''],['公開・ローカル','130px']];
+ if(cat=='動画')c.push(['音声','120px']);
+ if(cat!='3D')c.splice(1,0,['投票順位','110px']);
+ c.push(['API','120px'],['リリース','80px']);return c;
+}
+function render(){
+ const q=$('#q').value.toLowerCase(),s=$('#sort').value;
+ let r=rows.filter(m=>m.cat==cat&&(!q||Object.values(m).join(' ').toLowerCase().includes(q)));
+ if(s=='cheap')r.sort((a,b)=>(a.usd??1e9)-(b.usd??1e9));
+ if(s=='new')r.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+
+ if(!s)r.sort((a,b)=>(b.score||0)-(a.score||0)||(b.pts||0)-(a.pts||0)||(b.date||'').localeCompare(a.date||''));
+ if(cat=='音楽・効果音'&&s=='cheap')r.sort((a,b)=>KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
+ $('#note').hidden=cat!='音楽・効果音';
+ const tr0=el('tr'),th0=el('th','モデル');tr0.append(th0);
+ cols().forEach(([n,w])=>{const h=el('th',n);if(w)h.style.width=w;tr0.append(h)});
+ $('#head').replaceChildren(tr0);
+ $('#body').replaceChildren(...r.map(m=>{const tr=el('tr'),n=el('td'),a=el('a',m.name);
+  if(/^https:\/\//.test(m.url)){a.href=m.url;a.target='_blank';a.rel='noopener'}
+  n.append(a,el('small',m.vendor+(m.kind?' ・'+m.kind:'')));
+  const c=el('td',m.cost);if(m.unit)c.append(el('small','単価の単位: '+m.unit));
+  const sc=el('td','★'.repeat(m.score||0)+'☆'.repeat(5-(m.score||0))+(m.pts!=null?' '+m.pts+'点':'')+(m.prov&&cat!='3D'?'（暫定）':''));if(m.why)sc.append(el('small',m.why));
+  tr.append(n,sc);
+  if(cat!='3D')tr.append(el('td',m.vrank?'#'+m.vrank+'（Elo '+m.elo+'）':'データなし'));
+  tr.append(c,el('td',m.features),el('td',m.open));
+  if(cat=='動画')tr.append(el('td',m.audio||'未確認'));
+  tr.append(el('td',m.api||'未確認'),el('td',m.date||'—'));return tr}));
+ $('#empty').hidden=r.length>0;$('#empty').textContent='該当なし';
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cat=b.textContent;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x==b));render()});
+$('#q').oninput=$('#sort').onchange=render;
+fetch('data.json').then(r=>r.json()).then(d=>{rows=d;render()}).catch(()=>{$('#empty').hidden=false;$('#empty').textContent='読み込めませんでした。開き直してみてください。'});
+</script>
 </body>
 </html>
