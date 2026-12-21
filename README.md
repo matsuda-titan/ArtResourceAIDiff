@@ -1,0 +1,2 @@
+# ArtResourceAIDiff
+アート制作に使える生成AIの比較情報をシンプルにまとめます
