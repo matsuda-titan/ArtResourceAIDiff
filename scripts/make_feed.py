@@ -15,10 +15,15 @@ def load_models():
         return {f"{m['cat']} / {m['name']}": m.get("cost", "") for m in json.load(f)}
 
 
+def label(key):
+    return key.replace(" / ", ": ", 1)
+
+
 def diff(old, new):
-    lines = [f"追加: {k}({new[k]})" for k in new if k not in old]
-    lines += [f"削除: {k}" for k in old if k not in new]
-    lines += [f"料金変更: {k}({old[k]} → {new[k]})"
+    # 通知はカテゴリーとモデル名だけ。料金は比較ページで見る
+    lines = [label(k) for k in new if k not in old]
+    lines += [f"削除 {label(k)}" for k in old if k not in new]
+    lines += [f"料金変更 {label(k)}"
               for k in new if k in old and old[k] != new[k]]
     return lines
 
@@ -63,7 +68,7 @@ def main():
             print("変更なし")
             return
         title = lines[0] if len(lines) == 1 else f"{len(lines)}件の更新"
-        body = "\n".join(lines)
+        body = " ／ ".join(lines)
     else:
         title, body = "更新フィードを開始しました", f"現在 {len(new)} モデルを掲載しています。"
     write_feed([make_item(title, body, now)] + old_items())
