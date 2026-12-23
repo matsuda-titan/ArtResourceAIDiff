@@ -32,10 +32,12 @@ def old_items():
 def make_item(title, body, now):
     item = ET.Element("item")
     ET.SubElement(item, "title").text = title
-    ET.SubElement(item, "link").text = SITE
+    guid = now.strftime("%Y%m%dT%H%M%S%fZ")
+    # リンクで既読を判定するリーダー向けに、項目ごとに違うURLにする
+    ET.SubElement(item, "link").text = f"{SITE}?u={guid}"
     ET.SubElement(item, "description").text = body
     ET.SubElement(item, "pubDate").text = format_datetime(now)
-    ET.SubElement(item, "guid", isPermaLink="false").text = now.strftime("%Y%m%dT%H%M%S%fZ")
+    ET.SubElement(item, "guid", isPermaLink="false").text = guid
     return item
 
 
