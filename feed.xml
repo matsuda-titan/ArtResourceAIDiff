@@ -6,6 +6,15 @@
     <description>モデルの追加・削除・料金変更</description>
     <language>ja</language>
     <item>
+      <title>3件の更新</title>
+      <link>https://matsuda-titan.github.io/ArtResourceAIDiff/</link>
+      <description>追加: 読み上げ / Voxtral Mini TTS 3.1($13/100万文字（$0.013/1,000文字）)
+追加: 動画 / Kling 4.5 Preview(約$0.197/秒（1080p、期間限定。通常$0.246）※第三者の確認)
+追加: 動画 / Seedance 2.6 Flash($0.102/秒（720p）、$0.204（1080p）。BytePlusのAPI料金（提供予定）)</description>
+      <pubDate>Wed, 23 Dec 2026 00:48:02 +0000</pubDate>
+      <guid isPermaLink="false">20261223T004802352678Z</guid>
+    </item>
+    <item>
       <title>【テスト】通知の確認</title>
       <link>https://matsuda-titan.github.io/ArtResourceAIDiff/</link>
       <description>RSSの受信テストです。モデルの情報は変わっていません。</description>

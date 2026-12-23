@@ -11,7 +11,7 @@
   "url": "https://openai.com",
   "api": "公式API",
   "score": 4,
-  "why": "投票1位（Elo 1266）。品質は最上位。文字入れと修正に強いが、高め",
+  "why": "投票1位（Elo 1265）。品質は最上位。文字入れと修正に強いが、高め",
   "pts": 73,
   "prov": false,
   "parts": [
@@ -21,7 +21,7 @@
    0.5
   ],
   "vrank": 1,
-  "elo": 1266
+  "elo": 1265
  },
  {
   "cat": "画像",
@@ -35,7 +35,7 @@
   "url": "https://ai.google.dev",
   "api": "公式API",
   "score": 3,
-  "why": "投票11位（Elo 1171）。安くて上位品質。3に世代交代",
+  "why": "投票12位（Elo 1170）。安くて上位品質。3に世代交代",
   "pts": 65,
   "prov": false,
   "parts": [
@@ -44,8 +44,8 @@
    1,
    0.5
   ],
-  "vrank": 11,
-  "elo": 1171
+  "vrank": 12,
+  "elo": 1170
  },
  {
   "cat": "画像",
@@ -59,7 +59,7 @@
   "url": "https://bfl.ai",
   "api": "他社経由で可（公式は未確認）",
   "score": 1,
-  "why": "投票23位（Elo 1115）。後継のFLUX 3.1 Imageは8位で、そちらが上",
+  "why": "投票24位（Elo 1114）。後継のFLUX 3.1 Imageは8位で、そちらが上",
   "pts": 43,
   "prov": false,
   "parts": [
@@ -68,8 +68,8 @@
    0.6,
    0.5
   ],
-  "vrank": 23,
-  "elo": 1115
+  "vrank": 24,
+  "elo": 1114
  },
  {
   "cat": "画像",
@@ -83,7 +83,7 @@
   "url": "https://seed.bytedance.com",
   "api": "公式API",
   "score": 3,
-  "why": "投票17位（Elo 1135）。低コストで写実的。公式APIあり",
+  "why": "投票18位（Elo 1134）。低コストで写実的。公式APIあり",
   "pts": 67,
   "prov": false,
   "parts": [
@@ -92,8 +92,8 @@
    1,
    0.5
   ],
-  "vrank": 17,
-  "elo": 1135
+  "vrank": 18,
+  "elo": 1134
  },
  {
   "cat": "画像",
@@ -117,7 +117,7 @@
    0.85
   ],
   "vrank": 68,
-  "elo": 984
+  "elo": 985
  },
  {
   "cat": "3D",
@@ -291,7 +291,7 @@
   "url": "https://seed.bytedance.com",
   "api": "公式API",
   "audio": "あり",
-  "score": 2,
+  "score": 3,
   "why": "投票9位（Elo 1151）。機能は豊富だが、$0.32〜と高め",
   "pts": 64,
   "prov": false,
@@ -317,17 +317,17 @@
   "api": "公式API（プレビュー）",
   "audio": "あり（ステレオ）",
   "score": 3,
-  "why": "投票15位（Elo 1143）。30秒・4K・ステレオ音声。APIはプレビュー",
-  "pts": 69,
+  "why": "投票15位（Elo 1142）。30秒・4K・ステレオ音声。APIはプレビュー",
+  "pts": 68,
   "prov": false,
   "parts": [
-   0.68,
+   0.67,
    0.65,
    0.85,
    0.5
   ],
   "vrank": 15,
-  "elo": 1143
+  "elo": 1142
  },
  {
   "cat": "動画",
@@ -342,7 +342,7 @@
   "api": "公式API",
   "audio": "あり",
   "score": 5,
-  "why": "投票13位（Elo 1148）。$0.07/秒と安く、言葉による編集に対応。15秒まで",
+  "why": "投票11位（Elo 1148）。$0.07/秒と安く、言葉による編集に対応。15秒まで",
   "pts": 87,
   "prov": false,
   "parts": [
@@ -351,7 +351,7 @@
    1,
    0.85
   ],
-  "vrank": 13,
+  "vrank": 11,
   "elo": 1148
  },
  {
@@ -367,7 +367,7 @@
   "api": "公式API",
   "audio": "選べる（なしは半額）",
   "score": 1,
-  "why": "投票35位（Elo 962）。映画的で4K対応だが、$0.40/秒と高く、世代も古め",
+  "why": "投票34位（Elo 961）。映画的で4K対応だが、$0.40/秒と高く、世代も古め",
   "pts": 45,
   "prov": false,
   "parts": [
@@ -376,8 +376,8 @@
    1,
    0.5
   ],
-  "vrank": 35,
-  "elo": 962
+  "vrank": 34,
+  "elo": 961
  },
  {
   "cat": "動画",
@@ -415,16 +415,18 @@
   "open": "非公開（API・Muse）",
   "url": "https://research.meta.ai/blog/muse-video2-and-image2",
   "api": "公式API",
-  "score": 3,
-  "why": "$0.01と激安。投票データがなく暫定（★3が上限）",
-  "pts": 86,
-  "prov": true,
+  "score": 5,
+  "why": "投票9位（Elo 1185）。$0.01と激安で、品質も上位",
+  "pts": 89,
+  "prov": false,
   "parts": [
-   0.6,
+   0.69,
    1.0,
    1,
    1.0
-  ]
+  ],
+  "vrank": 9,
+  "elo": 1185
  },
  {
   "cat": "画像",
@@ -463,7 +465,7 @@
   "api": "他社経由で可（公式は未確認）",
   "audio": "あり",
   "score": 4,
-  "why": "投票2位（Elo 1209）。安い。60秒はベータ。公式APIは未確認",
+  "why": "投票2位（Elo 1208）。安い。60秒はベータ。公式APIは未確認",
   "pts": 82,
   "prov": false,
   "parts": [
@@ -473,7 +475,7 @@
    1.0
   ],
   "vrank": 2,
-  "elo": 1209
+  "elo": 1208
  },
  {
   "cat": "3D",
@@ -557,7 +559,7 @@
   "api": "公式API",
   "url": "https://elevenlabs.io/pricing/api",
   "score": 3,
-  "why": "投票4位（Elo 1342）。表現力と声のクローンは最上位級。高い",
+  "why": "投票4位（Elo 1341）。表現力と声のクローンは最上位級。高い",
   "pts": 72,
   "prov": false,
   "parts": [
@@ -567,7 +569,7 @@
    0.55
   ],
   "vrank": 4,
-  "elo": 1342
+  "elo": 1341
  },
  {
   "cat": "読み上げ",
@@ -652,7 +654,7 @@
   "api": "公式API（プレビュー）",
   "url": "https://ai.google.dev/gemini-api/docs/pricing",
   "score": 3,
-  "why": "歌つき部門で7位（Elo 1054）。1曲$0.08と最安。APIはプレビュー",
+  "why": "歌つき部門で8位（Elo 1054）。1曲$0.08と最安。APIはプレビュー",
   "pts": 72,
   "prov": false,
   "parts": [
@@ -661,7 +663,7 @@
    0.85,
    0.55
   ],
-  "vrank": 7,
+  "vrank": 8,
   "elo": 1054
  },
  {
@@ -678,7 +680,7 @@
   "api": "公式API",
   "url": "https://elevenlabs.io/pricing/api",
   "score": 2,
-  "why": "歌つき部門で9位（Elo 1020）。区間編集に対応。Lyriaより高い",
+  "why": "歌つき部門で10位（Elo 1020）。区間編集に対応。Lyriaより高い",
   "pts": 50,
   "prov": false,
   "parts": [
@@ -687,7 +689,7 @@
    1,
    0.5
   ],
-  "vrank": 9,
+  "vrank": 10,
   "elo": 1020
  },
  {
@@ -704,7 +706,7 @@
   "api": "公式API",
   "url": "https://www.mureka.ai",
   "score": 3,
-  "why": "歌つき部門で4位（Elo 1099）。歌の評価が高い。後継のV9.6は未掲載",
+  "why": "歌つき部門で5位（Elo 1099）。歌の評価が高い。後継のV9.6は未掲載",
   "pts": 73,
   "prov": false,
   "parts": [
@@ -713,7 +715,7 @@
    1,
    0.5
   ],
-  "vrank": 4,
+  "vrank": 5,
   "elo": 1099
  },
  {
@@ -895,7 +897,7 @@
   "open": "非公開",
   "url": "https://kling.ai",
   "api": "他社経由で可（公式は未確認）",
-  "why": "投票10位（Elo 1177）。8Kまで出せるが、公式APIは未確認",
+  "why": "投票11位（Elo 1177）。8Kまで出せるが、公式APIは未確認",
   "prov": false,
   "parts": [
    0.66,
@@ -903,7 +905,7 @@
    0.5,
    0.85
   ],
-  "vrank": 10,
+  "vrank": 11,
   "elo": 1177,
   "pts": 52,
   "score": 2
@@ -919,7 +921,7 @@
   "open": "非公開",
   "url": "https://docs.x.ai/developers/models/grok-imagine-image-2.0",
   "api": "公式API",
-  "why": "投票13位（Elo 1165）。公式APIで手軽だが、新しい上位勢には届かない",
+  "why": "投票14位（Elo 1165）。公式APIで手軽だが、新しい上位勢には届かない",
   "prov": false,
   "parts": [
    0.61,
@@ -927,7 +929,7 @@
    1.0,
    0.4
   ],
-  "vrank": 13,
+  "vrank": 14,
   "elo": 1165,
   "pts": 56,
   "score": 3
@@ -943,17 +945,17 @@
   "open": "非公開",
   "url": "https://cloudprice.net/models/mai-image-2-7-flash",
   "api": "公式API（Azure）",
-  "why": "投票14位（Elo 1160）。$0.01前後と激安で、上位に近い品質",
+  "why": "投票15位（Elo 1161）。$0.01前後と激安で、上位に近い品質",
   "prov": false,
   "parts": [
-   0.59,
+   0.6,
    1.0,
    1.0,
    0.85
   ],
-  "vrank": 14,
-  "elo": 1160,
-  "pts": 83,
+  "vrank": 15,
+  "elo": 1161,
+  "pts": 84,
   "score": 4
  },
  {
@@ -967,7 +969,7 @@
   "open": "非公開",
   "url": "https://artificialanalysis.ai/video/model-families/agnes-video",
   "api": "公式API（プレビュー）",
-  "why": "投票4位（Elo 1174）。$0.08/秒と安い。プレビューで投票数が少なめ",
+  "why": "投票4位（Elo 1173）。$0.08/秒と安い。プレビューで投票数が少なめ",
   "prov": false,
   "parts": [
    0.76,
@@ -977,7 +979,7 @@
   ],
   "audio": "あり",
   "vrank": 4,
-  "elo": 1174,
+  "elo": 1173,
   "pts": 86,
   "score": 4
  },
@@ -992,17 +994,17 @@
   "open": "非公開",
   "url": "https://www.utopaistudios.com",
   "api": "GUIのみ（PAI経由）",
-  "why": "投票5位（Elo 1171）。品質は上位だが、公開APIがない",
+  "why": "投票5位（Elo 1172）。品質は上位だが、公開APIがない",
   "prov": false,
   "parts": [
-   0.75,
+   0.76,
    0.5,
    0.15,
    0.55
   ],
   "audio": "あり",
   "vrank": 5,
-  "elo": 1171,
+  "elo": 1172,
   "pts": 51,
   "score": 1
  },
@@ -1029,7 +1031,7 @@
   "vrank": 7,
   "elo": 1161,
   "pts": 77,
-  "score": 3
+  "score": 4
  },
  {
   "cat": "動画",
@@ -1042,7 +1044,7 @@
   "open": "非公開（重み公開は予告のみ）",
   "url": "https://sand.ai",
   "api": "公式API（招待制ベータ）",
-  "why": "投票11位（Elo 1149）。30秒で安いが、公式APIは招待制",
+  "why": "投票12位（Elo 1148）。30秒で安いが、公式APIは招待制",
   "prov": false,
   "parts": [
    0.69,
@@ -1051,8 +1053,8 @@
    0.85
   ],
   "audio": "あり",
-  "vrank": 11,
-  "elo": 1149,
+  "vrank": 12,
+  "elo": 1148,
   "pts": 75,
   "score": 3
  },
@@ -1067,7 +1069,7 @@
   "open": "非公開",
   "url": "https://platform.minimax.io/docs/pricing/overview",
   "api": "公式API",
-  "why": "投票12位（Elo 1148）。参照素材を重ねる用途向け。1080pは$0.16/秒",
+  "why": "投票13位（Elo 1148）。参照素材を重ねる用途向け。1080pは$0.16/秒",
   "prov": false,
   "parts": [
    0.69,
@@ -1076,7 +1078,7 @@
    0.4
   ],
   "audio": "あり",
-  "vrank": 12,
+  "vrank": 13,
   "elo": 1148,
   "pts": 71,
   "score": 3
@@ -1092,7 +1094,7 @@
   "open": "非公開",
   "url": "https://www.heygen.com",
   "api": "公式API",
-  "why": "投票14位（Elo 1146）。安いが、セール価格",
+  "why": "投票14位（Elo 1145）。安いが、セール価格",
   "prov": false,
   "parts": [
    0.68,
@@ -1102,7 +1104,7 @@
   ],
   "audio": "あり",
   "vrank": 14,
-  "elo": 1146,
+  "elo": 1145,
   "pts": 84,
   "score": 4
  },
@@ -1117,7 +1119,7 @@
   "open": "非公開",
   "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
   "api": "公式API（Alibaba Cloud）",
-  "why": "投票1位（Elo 1360）。品質は最上位で料金も中程度。生成は遅め",
+  "why": "投票1位（Elo 1359）。品質は最上位で料金も中程度。生成は遅め",
   "prov": false,
   "parts": [
    0.99,
@@ -1127,7 +1129,7 @@
   ],
   "unit": "1,000文字あたり",
   "vrank": 1,
-  "elo": 1360,
+  "elo": 1359,
   "pts": 92,
   "score": 5
  },
@@ -1142,7 +1144,7 @@
   "open": "非公開",
   "url": "https://elevenlabs.io/pricing/api",
   "api": "公式API",
-  "why": "投票2位（Elo 1345）。v4とほぼ同じ品質で半額",
+  "why": "投票2位（Elo 1346）。v4とほぼ同じ品質で半額",
   "prov": false,
   "parts": [
    0.94,
@@ -1152,7 +1154,7 @@
   ],
   "unit": "1,000文字あたり",
   "vrank": 2,
-  "elo": 1345,
+  "elo": 1346,
   "pts": 80,
   "score": 4
  },
@@ -1167,7 +1169,7 @@
   "open": "非公開（API専用）",
   "url": "https://fish.audio/blog/fish-audio-s3-pro/",
   "api": "公式API",
-  "why": "投票3位（Elo 1342）。安くて新しい。S2.1 Proの上位互換",
+  "why": "投票5位（Elo 1340）。安くて新しい。S2.1 Proの上位互換",
   "prov": false,
   "parts": [
    0.93,
@@ -1176,8 +1178,8 @@
    1.0
   ],
   "unit": "1,000バイトあたり",
-  "vrank": 3,
-  "elo": 1342,
+  "vrank": 5,
+  "elo": 1340,
   "pts": 98,
   "score": 5
  },
@@ -1192,7 +1194,7 @@
   "open": "非公開",
   "url": "https://openrouter.ai/stepfun/stepaudio-3-tts",
   "api": "公式API",
-  "why": "投票5位（Elo 1310）。安い。料金の情報が割れている",
+  "why": "投票7位（Elo 1309）。安い。料金の情報が割れている",
   "prov": false,
   "parts": [
    0.81,
@@ -1201,10 +1203,10 @@
    0.55
   ],
   "unit": "1,000文字あたり",
-  "vrank": 5,
-  "elo": 1310,
+  "vrank": 7,
+  "elo": 1309,
   "pts": 87,
-  "score": 5
+  "score": 4
  },
  {
   "cat": "読み上げ",
@@ -1217,7 +1219,7 @@
   "open": "非公開",
   "url": "https://www.speechify.ai/",
   "api": "公式API",
-  "why": "投票7位（Elo 1299）。とても安い",
+  "why": "投票8位（Elo 1300）。とても安い",
   "prov": false,
   "parts": [
    0.76,
@@ -1226,10 +1228,10 @@
    0.7
   ],
   "unit": "1,000文字あたり",
-  "vrank": 7,
-  "elo": 1299,
+  "vrank": 8,
+  "elo": 1300,
   "pts": 87,
-  "score": 5
+  "score": 4
  },
  {
   "cat": "読み上げ",
@@ -1242,7 +1244,7 @@
   "open": "非公開",
   "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest",
   "api": "公式API",
-  "why": "投票8位（Elo 1296）。速さが強み。高め",
+  "why": "投票9位（Elo 1296）。速さが強み。高め",
   "prov": false,
   "parts": [
    0.75,
@@ -1251,7 +1253,7 @@
    0.4
   ],
   "unit": "1,000文字あたり",
-  "vrank": 8,
+  "vrank": 9,
   "elo": 1296,
   "pts": 69,
   "score": 3
@@ -1267,7 +1269,7 @@
   "open": "非公開",
   "url": "https://ai.google.dev/gemini-api/docs/pricing",
   "api": "公式API",
-  "why": "投票9位（Elo 1287）。100言語以上で安いが、年明けに倍額",
+  "why": "投票10位（Elo 1287）。100言語以上で安いが、年明けに倍額",
   "prov": false,
   "parts": [
    0.72,
@@ -1276,7 +1278,7 @@
    0.55
   ],
   "unit": "1,000文字あたり",
-  "vrank": 9,
+  "vrank": 10,
   "elo": 1287,
   "pts": 82,
   "score": 4
@@ -1292,7 +1294,7 @@
   "open": "v1は非公開／v1 Flash（2B）は重み公開（コミュニティライセンス）",
   "url": "https://acestudio.ai",
   "api": "未確認（Flash版はローカル）",
-  "why": "歌つき部門で1位（Elo 1155、12/3）。料金とAPIは未確認",
+  "why": "歌つき部門で2位（Elo 1155、12/3）。料金とAPIは未確認",
   "prov": false,
   "parts": [
    0.98,
@@ -1302,7 +1304,7 @@
   ],
   "kind": "音楽",
   "unit": "1曲あたり",
-  "vrank": 1,
+  "vrank": 2,
   "elo": 1155,
   "pts": 77,
   "score": 3
@@ -1318,7 +1320,7 @@
   "open": "非公開",
   "url": "https://suno.com/blog/introducing-v6",
   "api": "GUIのみ（公式APIなし）",
-  "why": "歌つき部門で2位（Elo 1148）。品質は最上位だが、公式APIがない",
+  "why": "歌つき部門で3位（Elo 1148）。品質は最上位だが、公式APIがない",
   "prov": false,
   "parts": [
    0.94,
@@ -1328,7 +1330,7 @@
   ],
   "kind": "音楽",
   "unit": "1曲あたり",
-  "vrank": 2,
+  "vrank": 3,
   "elo": 1148,
   "pts": 57,
   "score": 2
@@ -1370,7 +1372,7 @@
   "api": "公式API（MOSS API）",
   "url": "https://tech.ifeng.com/c/8ynJySa5XXo",
   "score": 4,
-  "why": "投票6位（Elo 1309）。Pro版の料金と公開範囲は未確認",
+  "why": "投票6位（Elo 1310）。Pro版の料金と公開範囲は未確認",
   "pts": 81,
   "prov": false,
   "parts": [
@@ -1380,7 +1382,7 @@
    1.0
   ],
   "vrank": 6,
-  "elo": 1309
+  "elo": 1310
  },
  {
   "cat": "動画",
@@ -1404,5 +1406,77 @@
    0.15,
    1.0
   ]
+ },
+ {
+  "cat": "読み上げ",
+  "kind": "読み上げ",
+  "name": "Voxtral Mini TTS 3.1",
+  "vendor": "Mistral",
+  "date": "2026-12",
+  "cost": "$13/100万文字（$0.013/1,000文字）",
+  "unit": "1,000文字あたり",
+  "usd": 0.013,
+  "features": "39言語・50以上の方言（日本語対応は未確認）。プリセット43声と声のクローン、感情・速さ・間の指定、リアルタイム配信",
+  "open": "非公開（重み公開は未確認）",
+  "api": "公式API（プレビュー）",
+  "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+  "why": "投票3位（Elo 1344）で安い。公開プレビュー。日本語対応は未確認",
+  "vrank": 3,
+  "elo": 1344,
+  "prov": false,
+  "parts": [
+   0.94,
+   0.97,
+   0.85,
+   1.0
+  ],
+  "pts": 93,
+  "score": 5
+ },
+ {
+  "cat": "動画",
+  "name": "Kling 4.5 Preview",
+  "vendor": "Kuaishou",
+  "date": "2026-12",
+  "cost": "約$0.197/秒（1080p、期間限定。通常$0.246）※第三者の確認",
+  "usd": 0.197,
+  "features": "1回で3〜45秒、480pの下書きから1080pで仕上げ。音声つき、対応言語を18追加",
+  "open": "非公開",
+  "api": "公式API（一部の企業・開発者向け）。購読者はGUIで利用可",
+  "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+  "audio": "あり",
+  "why": "45秒の長回しと安い下書きが強み。投票データなしで暫定",
+  "prov": true,
+  "parts": [
+   0.75,
+   0.48,
+   0.85,
+   1.0
+  ],
+  "pts": 75,
+  "score": 3
+ },
+ {
+  "cat": "動画",
+  "name": "Seedance 2.6 Flash",
+  "vendor": "ByteDance",
+  "date": "2026-12",
+  "cost": "$0.102/秒（720p）、$0.204（1080p）。BytePlusのAPI料金（提供予定）",
+  "usd": 0.102,
+  "features": "2.6の軽量・高速版。絵コンテの試作や量産向け。4〜30秒、4Kは非対応",
+  "open": "非公開",
+  "api": "GUIのみ（API提供予定）",
+  "url": "https://pandaily.com/bytedance-seedance-2-6-api-launch-flash-pricing-cut",
+  "audio": "あり",
+  "why": "安い軽量版。APIはまだで、投票データなしの暫定",
+  "prov": true,
+  "parts": [
+   0.65,
+   0.7,
+   0.15,
+   1.0
+  ],
+  "pts": 59,
+  "score": 2
  }
 ]
