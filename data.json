@@ -242,7 +242,7 @@
   "api": "公式API",
   "audio": "あり",
   "score": 4,
-  "why": "投票3位（Elo 1197）。45秒、参照70個。料金は情報が割れている",
+  "why": "投票4位（Elo 1197）。45秒、参照70個。料金は情報が割れている",
   "pts": 81,
   "prov": false,
   "parts": [
@@ -251,7 +251,7 @@
    1,
    1.0
   ],
-  "vrank": 3,
+  "vrank": 4,
   "elo": 1197
  },
  {
@@ -267,17 +267,17 @@
   "api": "公式API",
   "audio": "あり（同額）",
   "score": 4,
-  "why": "投票6位（Elo 1169）。$0.10/秒で30秒。音声も同額",
+  "why": "投票7位（Elo 1168）。$0.10/秒で30秒。音声も同額",
   "pts": 80,
   "prov": false,
   "parts": [
-   0.75,
+   0.74,
    0.85,
    1,
    0.5
   ],
-  "vrank": 6,
-  "elo": 1169
+  "vrank": 7,
+  "elo": 1168
  },
  {
   "cat": "動画",
@@ -292,7 +292,7 @@
   "api": "公式API",
   "audio": "あり",
   "score": 3,
-  "why": "投票9位（Elo 1151）。機能は豊富だが、$0.32〜と高め",
+  "why": "投票10位（Elo 1152）。機能は豊富だが、$0.32〜と高め",
   "pts": 64,
   "prov": false,
   "parts": [
@@ -301,8 +301,8 @@
    1,
    0.5
   ],
-  "vrank": 9,
-  "elo": 1151
+  "vrank": 10,
+  "elo": 1152
  },
  {
   "cat": "動画",
@@ -317,17 +317,17 @@
   "api": "公式API（プレビュー）",
   "audio": "あり（ステレオ）",
   "score": 3,
-  "why": "投票15位（Elo 1142）。30秒・4K・ステレオ音声。APIはプレビュー",
-  "pts": 68,
+  "why": "投票16位（Elo 1143）。30秒・4K・ステレオ音声。APIはプレビュー",
+  "pts": 69,
   "prov": false,
   "parts": [
-   0.67,
+   0.68,
    0.65,
    0.85,
    0.5
   ],
-  "vrank": 15,
-  "elo": 1142
+  "vrank": 16,
+  "elo": 1143
  },
  {
   "cat": "動画",
@@ -342,7 +342,7 @@
   "api": "公式API",
   "audio": "あり",
   "score": 5,
-  "why": "投票11位（Elo 1148）。$0.07/秒と安く、言葉による編集に対応。15秒まで",
+  "why": "投票12位（Elo 1149）。$0.07/秒と安く、言葉による編集に対応。15秒まで",
   "pts": 87,
   "prov": false,
   "parts": [
@@ -351,8 +351,8 @@
    1,
    0.85
   ],
-  "vrank": 11,
-  "elo": 1148
+  "vrank": 12,
+  "elo": 1149
  },
  {
   "cat": "動画",
@@ -367,7 +367,7 @@
   "api": "公式API",
   "audio": "選べる（なしは半額）",
   "score": 1,
-  "why": "投票34位（Elo 961）。映画的で4K対応だが、$0.40/秒と高く、世代も古め",
+  "why": "投票35位（Elo 962）。映画的で4K対応だが、$0.40/秒と高く、世代も古め",
   "pts": 45,
   "prov": false,
   "parts": [
@@ -376,8 +376,8 @@
    1,
    0.5
   ],
-  "vrank": 34,
-  "elo": 961
+  "vrank": 35,
+  "elo": 962
  },
  {
   "cat": "動画",
@@ -392,8 +392,8 @@
   "api": "公式API",
   "audio": "あり",
   "score": 5,
-  "why": "投票1位（Elo 1260）。$0.08/秒で、参照・編集・延長ができる",
-  "pts": 98,
+  "why": "投票2位（Elo 1262）。$0.08/秒で、参照・編集・延長ができる",
+  "pts": 99,
   "prov": false,
   "parts": [
    1,
@@ -401,8 +401,8 @@
    1,
    1.0
   ],
-  "vrank": 1,
-  "elo": 1260
+  "vrank": 2,
+  "elo": 1262
  },
  {
   "cat": "画像",
@@ -465,7 +465,7 @@
   "api": "他社経由で可（公式は未確認）",
   "audio": "あり",
   "score": 4,
-  "why": "投票2位（Elo 1208）。安い。60秒はベータ。公式APIは未確認",
+  "why": "投票3位（Elo 1208）。安い。60秒はベータ。公式APIは未確認",
   "pts": 82,
   "prov": false,
   "parts": [
@@ -474,7 +474,7 @@
    0.5,
    1.0
   ],
-  "vrank": 2,
+  "vrank": 3,
   "elo": 1208
  },
  {
@@ -512,17 +512,17 @@
   "api": "公式API",
   "audio": "あり（常に生成・追加料金なし）",
   "score": 4,
-  "why": "投票23位（Elo 1095、近い項目で照合）。4K・音声つき・参照8個。12/23まで半額",
-  "pts": 78,
+  "why": "投票24位（Elo 1097、近い項目で照合）。4K・音声つき・参照8個。半額は12/23で終了",
+  "pts": 79,
   "prov": false,
   "parts": [
-   0.54,
+   0.55,
    0.77,
    1,
    1.0
   ],
-  "vrank": 23,
-  "elo": 1095
+  "vrank": 24,
+  "elo": 1097
  },
  {
   "cat": "画像",
@@ -559,17 +559,17 @@
   "api": "公式API",
   "url": "https://elevenlabs.io/pricing/api",
   "score": 3,
-  "why": "投票4位（Elo 1341）。表現力と声のクローンは最上位級。高い",
+  "why": "投票3位（Elo 1345）。表現力と声のクローンは最上位級。高い",
   "pts": 72,
   "prov": false,
   "parts": [
-   0.93,
+   0.94,
    0.25,
    1,
    0.55
   ],
-  "vrank": 4,
-  "elo": 1341
+  "vrank": 3,
+  "elo": 1345
  },
  {
   "cat": "読み上げ",
@@ -827,13 +827,13 @@
   "open": "未確認",
   "api": "他社経由で可（公式は未確認）",
   "url": "https://wavespeed.ai",
-  "score": 1,
+  "score": 2,
   "why": "1秒$0.01と安いが、公式の確認が取れていない",
-  "pts": 44,
+  "pts": 50,
   "prov": true,
   "parts": [
    0.5,
-   0.25,
+   0.48,
    0.5,
    0.5
   ]
@@ -969,7 +969,7 @@
   "open": "非公開",
   "url": "https://artificialanalysis.ai/video/model-families/agnes-video",
   "api": "公式API（プレビュー）",
-  "why": "投票4位（Elo 1173）。$0.08/秒と安い。プレビューで投票数が少なめ",
+  "why": "投票5位（Elo 1174）。$0.08/秒と安い。プレビューで投票数が少なめ",
   "prov": false,
   "parts": [
    0.76,
@@ -978,8 +978,8 @@
    1.0
   ],
   "audio": "あり",
-  "vrank": 4,
-  "elo": 1173,
+  "vrank": 5,
+  "elo": 1174,
   "pts": 86,
   "score": 4
  },
@@ -994,7 +994,7 @@
   "open": "非公開",
   "url": "https://www.utopaistudios.com",
   "api": "GUIのみ（PAI経由）",
-  "why": "投票5位（Elo 1172）。品質は上位だが、公開APIがない",
+  "why": "投票6位（Elo 1172）。品質は上位だが、公開APIがない",
   "prov": false,
   "parts": [
    0.76,
@@ -1003,7 +1003,7 @@
    0.55
   ],
   "audio": "あり",
-  "vrank": 5,
+  "vrank": 6,
   "elo": 1172,
   "pts": 51,
   "score": 1
@@ -1019,19 +1019,19 @@
   "open": "非公開",
   "url": "https://platform.minimax.io/docs/pricing/overview",
   "api": "公式API",
-  "why": "投票7位（Elo 1161）。$0.08/秒から。Agnes・Utopai Xの元になったモデル",
+  "why": "投票8位（Elo 1162）。$0.08/秒から。Agnes・Utopai Xの元になったモデル",
   "prov": false,
   "parts": [
-   0.72,
+   0.73,
    0.94,
    1.0,
    0.25
   ],
   "audio": "あり（ステレオ）",
-  "vrank": 7,
-  "elo": 1161,
-  "pts": 77,
-  "score": 4
+  "vrank": 8,
+  "elo": 1162,
+  "pts": 78,
+  "score": 3
  },
  {
   "cat": "動画",
@@ -1044,7 +1044,7 @@
   "open": "非公開（重み公開は予告のみ）",
   "url": "https://sand.ai",
   "api": "公式API（招待制ベータ）",
-  "why": "投票12位（Elo 1148）。30秒で安いが、公式APIは招待制",
+  "why": "投票13位（Elo 1149）。30秒で安いが、公式APIは招待制",
   "prov": false,
   "parts": [
    0.69,
@@ -1053,8 +1053,8 @@
    0.85
   ],
   "audio": "あり",
-  "vrank": 12,
-  "elo": 1148,
+  "vrank": 13,
+  "elo": 1149,
   "pts": 75,
   "score": 3
  },
@@ -1069,7 +1069,7 @@
   "open": "非公開",
   "url": "https://platform.minimax.io/docs/pricing/overview",
   "api": "公式API",
-  "why": "投票13位（Elo 1148）。参照素材を重ねる用途向け。1080pは$0.16/秒",
+  "why": "投票14位（Elo 1149）。参照素材を重ねる用途向け。1080pは$0.16/秒",
   "prov": false,
   "parts": [
    0.69,
@@ -1078,8 +1078,8 @@
    0.4
   ],
   "audio": "あり",
-  "vrank": 13,
-  "elo": 1148,
+  "vrank": 14,
+  "elo": 1149,
   "pts": 71,
   "score": 3
  },
@@ -1094,7 +1094,7 @@
   "open": "非公開",
   "url": "https://www.heygen.com",
   "api": "公式API",
-  "why": "投票14位（Elo 1145）。安いが、セール価格",
+  "why": "投票15位（Elo 1146）。安いが、セール価格",
   "prov": false,
   "parts": [
    0.68,
@@ -1103,8 +1103,8 @@
    0.7
   ],
   "audio": "あり",
-  "vrank": 14,
-  "elo": 1145,
+  "vrank": 15,
+  "elo": 1146,
   "pts": 84,
   "score": 4
  },
@@ -1119,18 +1119,18 @@
   "open": "非公開",
   "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
   "api": "公式API（Alibaba Cloud）",
-  "why": "投票1位（Elo 1359）。品質は最上位で料金も中程度。生成は遅め",
+  "why": "投票1位（Elo 1365）。品質は最上位で料金も中程度。生成は遅め",
   "prov": false,
   "parts": [
-   0.99,
+   1,
    0.89,
    1.0,
    0.7
   ],
   "unit": "1,000文字あたり",
   "vrank": 1,
-  "elo": 1359,
-  "pts": 92,
+  "elo": 1365,
+  "pts": 93,
   "score": 5
  },
  {
@@ -1144,18 +1144,18 @@
   "open": "非公開",
   "url": "https://elevenlabs.io/pricing/api",
   "api": "公式API",
-  "why": "投票2位（Elo 1346）。v4とほぼ同じ品質で半額",
+  "why": "投票2位（Elo 1347）。v4とほぼ同じ品質で半額",
   "prov": false,
   "parts": [
-   0.94,
+   0.95,
    0.56,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
   "vrank": 2,
-  "elo": 1346,
-  "pts": 80,
+  "elo": 1347,
+  "pts": 81,
   "score": 4
  },
  {
@@ -1194,18 +1194,18 @@
   "open": "非公開",
   "url": "https://openrouter.ai/stepfun/stepaudio-3-tts",
   "api": "公式API",
-  "why": "投票7位（Elo 1309）。安い。料金の情報が割れている",
+  "why": "投票7位（Elo 1308）。安い。料金の情報が割れている",
   "prov": false,
   "parts": [
-   0.81,
+   0.8,
    1.0,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
   "vrank": 7,
-  "elo": 1309,
-  "pts": 87,
+  "elo": 1308,
+  "pts": 86,
   "score": 4
  },
  {
@@ -1244,17 +1244,17 @@
   "open": "非公開",
   "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest",
   "api": "公式API",
-  "why": "投票9位（Elo 1296）。速さが強み。高め",
+  "why": "投票9位（Elo 1298）。速さが強み。高め",
   "prov": false,
   "parts": [
-   0.75,
+   0.76,
    0.47,
    1.0,
    0.4
   ],
   "unit": "1,000文字あたり",
   "vrank": 9,
-  "elo": 1296,
+  "elo": 1298,
   "pts": 69,
   "score": 3
  },
@@ -1269,18 +1269,18 @@
   "open": "非公開",
   "url": "https://ai.google.dev/gemini-api/docs/pricing",
   "api": "公式API",
-  "why": "投票10位（Elo 1287）。100言語以上で安いが、年明けに倍額",
+  "why": "投票10位（Elo 1289）。100言語以上で安いが、年明けに倍額",
   "prov": false,
   "parts": [
-   0.72,
+   0.73,
    0.96,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
   "vrank": 10,
-  "elo": 1287,
-  "pts": 82,
+  "elo": 1289,
+  "pts": 83,
   "score": 4
  },
  {
@@ -1372,7 +1372,7 @@
   "api": "公式API（MOSS API）",
   "url": "https://tech.ifeng.com/c/8ynJySa5XXo",
   "score": 4,
-  "why": "投票6位（Elo 1310）。Pro版の料金と公開範囲は未確認",
+  "why": "投票6位（Elo 1311）。Pro版の料金と公開範囲は未確認",
   "pts": 81,
   "prov": false,
   "parts": [
@@ -1382,7 +1382,7 @@
    1.0
   ],
   "vrank": 6,
-  "elo": 1310
+  "elo": 1311
  },
  {
   "cat": "動画",
@@ -1420,8 +1420,8 @@
   "open": "非公開（重み公開は未確認）",
   "api": "公式API（プレビュー）",
   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
-  "why": "投票3位（Elo 1344）で安い。公開プレビュー。日本語対応は未確認",
-  "vrank": 3,
+  "why": "投票4位（Elo 1344）で安い。公開プレビュー。日本語対応は未確認",
+  "vrank": 4,
   "elo": 1344,
   "prov": false,
   "parts": [
@@ -1445,16 +1445,18 @@
   "api": "公式API（一部の企業・開発者向け）。購読者はGUIで利用可",
   "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
   "audio": "あり",
-  "why": "45秒の長回しと安い下書きが強み。投票データなしで暫定",
-  "prov": true,
+  "why": "投票1位（Elo 1269）。45秒の長回しと安い下書きが強み。公式APIは一部向け",
+  "prov": false,
   "parts": [
-   0.75,
+   1,
    0.48,
    0.85,
    1.0
   ],
-  "pts": 75,
-  "score": 3
+  "pts": 83,
+  "score": 4,
+  "vrank": 1,
+  "elo": 1269
  },
  {
   "cat": "動画",
@@ -1478,5 +1480,29 @@
   ],
   "pts": 59,
   "score": 2
+ },
+ {
+  "cat": "音楽・効果音",
+  "kind": "効果音",
+  "name": "Mirelo SFX 2.1",
+  "vendor": "Mirelo",
+  "date": "2026-12",
+  "cost": "$0.02/秒（ステレオ）。モノラルは$0.015/秒。Runway Dev・falの料金",
+  "unit": "10秒の効果音あたり",
+  "usd": 0.2,
+  "features": "映像や文章からステレオの効果音・環境音を作る。画面内の動きに合わせて音が左右に移り、セリフは中央のまま。映像は最長10分。SFX 1.6の後継",
+  "open": "非公開",
+  "api": "公式API",
+  "url": "https://mirelo.ai/blog/mirelo-sfx-2-1-runway",
+  "score": 3,
+  "why": "ステレオで映像に合わせられる。ElevenLabsより高く、投票データなしで暫定",
+  "pts": 69,
+  "prov": true,
+  "parts": [
+   0.65,
+   0.25,
+   1.0,
+   1.0
+  ]
  }
 ]
