@@ -558,18 +558,18 @@
   "open": "非公開",
   "api": "公式API",
   "url": "https://elevenlabs.io/pricing/api",
-  "score": 3,
-  "why": "投票3位（Elo 1345）。表現力と声のクローンは最上位級。高い",
+  "score": 4,
+  "why": "投票5位（Elo 1342）。表現力と声のクローンは最上位級。高い",
   "pts": 72,
   "prov": false,
   "parts": [
-   0.94,
+   0.93,
    0.25,
    1,
    0.55
   ],
-  "vrank": 3,
-  "elo": 1345
+  "vrank": 5,
+  "elo": 1342
  },
  {
   "cat": "読み上げ",
@@ -657,7 +657,7 @@
   "open": "非公開",
   "api": "公式API（プレビュー）",
   "url": "https://ai.google.dev/gemini-api/docs/pricing",
-  "score": 3,
+  "score": 4,
   "why": "歌つき部門で8位（Elo 1054）。1曲$0.08と最安。APIはプレビュー",
   "pts": 72,
   "prov": false,
@@ -1123,7 +1123,7 @@
   "open": "非公開",
   "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
   "api": "公式API（Alibaba Cloud）",
-  "why": "投票1位（Elo 1365）。品質は最上位で料金も中程度。生成は遅め",
+  "why": "投票1位（Elo 1360）。品質は最上位で料金も中程度。生成は遅め",
   "prov": false,
   "parts": [
    1,
@@ -1133,7 +1133,7 @@
   ],
   "unit": "1,000文字あたり",
   "vrank": 1,
-  "elo": 1365,
+  "elo": 1360,
   "pts": 91,
   "score": 5
  },
@@ -1148,18 +1148,18 @@
   "open": "非公開",
   "url": "https://elevenlabs.io/pricing/api",
   "api": "公式API",
-  "why": "投票2位（Elo 1347）。v4とほぼ同じ品質で半額",
+  "why": "投票4位（Elo 1344）。v4とほぼ同じ品質で半額",
   "prov": false,
   "parts": [
-   0.95,
+   0.94,
    0.52,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
-  "vrank": 2,
-  "elo": 1347,
-  "pts": 80,
+  "vrank": 4,
+  "elo": 1344,
+  "pts": 79,
   "score": 4
  },
  {
@@ -1173,18 +1173,18 @@
   "open": "非公開（API専用）",
   "url": "https://fish.audio/blog/fish-audio-s3-pro/",
   "api": "公式API",
-  "why": "投票5位（Elo 1340）。安くて新しい。S2.1 Proの上位互換",
+  "why": "投票3位（Elo 1344）。安くて新しい。S2.1 Proの上位互換",
   "prov": false,
   "parts": [
-   0.92,
+   0.94,
    0.91,
    1.0,
    1.0
   ],
   "unit": "1,000バイトあたり",
-  "vrank": 5,
-  "elo": 1340,
-  "pts": 95,
+  "vrank": 3,
+  "elo": 1344,
+  "pts": 96,
   "score": 5
  },
  {
@@ -1198,7 +1198,7 @@
   "open": "非公開",
   "url": "https://openrouter.ai/stepfun/stepaudio-3-tts",
   "api": "公式API",
-  "why": "投票7位（Elo 1308）。安い。料金の情報が割れている",
+  "why": "投票7位（Elo 1309）。安い。料金の情報が割れている",
   "prov": false,
   "parts": [
    0.8,
@@ -1208,7 +1208,7 @@
   ],
   "unit": "1,000文字あたり",
   "vrank": 7,
-  "elo": 1308,
+  "elo": 1309,
   "pts": 85,
   "score": 4
  },
@@ -1223,7 +1223,7 @@
   "open": "非公開",
   "url": "https://www.speechify.ai/",
   "api": "公式API",
-  "why": "投票8位（Elo 1300）。とても安い",
+  "why": "投票9位（Elo 1300）。とても安い",
   "prov": false,
   "parts": [
    0.77,
@@ -1232,7 +1232,7 @@
    0.7
   ],
   "unit": "1,000文字あたり",
-  "vrank": 8,
+  "vrank": 9,
   "elo": 1300,
   "pts": 87,
   "score": 4
@@ -1248,7 +1248,7 @@
   "open": "非公開",
   "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest",
   "api": "公式API",
-  "why": "投票9位（Elo 1298）。速さが強み。高め",
+  "why": "投票10位（Elo 1297）。速さが強み。高め",
   "prov": false,
   "parts": [
    0.76,
@@ -1257,8 +1257,8 @@
    0.4
   ],
   "unit": "1,000文字あたり",
-  "vrank": 9,
-  "elo": 1298,
+  "vrank": 10,
+  "elo": 1297,
   "pts": 69,
   "score": 3
  },
@@ -1273,18 +1273,18 @@
   "open": "非公開",
   "url": "https://ai.google.dev/gemini-api/docs/pricing",
   "api": "公式API",
-  "why": "投票10位（Elo 1289）。100言語以上で安いが、年明けに倍額",
+  "why": "投票11位（Elo 1288）。100言語以上で安いが、年明けに倍額",
   "prov": false,
   "parts": [
-   0.73,
+   0.72,
    0.87,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
-  "vrank": 10,
-  "elo": 1289,
-  "pts": 81,
+  "vrank": 11,
+  "elo": 1288,
+  "pts": 80,
   "score": 4
  },
  {
@@ -1352,16 +1352,18 @@
   "open": "非公開",
   "api": "公式API",
   "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
-  "score": 3,
-  "why": "編集できる新世代。$0.10/曲と安い。投票ランキング未掲載で暫定（★3が上限）",
-  "pts": 86,
-  "prov": true,
+  "score": 4,
+  "why": "歌つき部門で11位（Elo 1010）。編集できて$0.10/曲と安いが、歌の投票は前のLyria 3.5より下",
+  "pts": 72,
+  "prov": false,
   "parts": [
-   0.7,
+   0.29,
    0.87,
    1.0,
    1.0
-  ]
+  ],
+  "vrank": 11,
+  "elo": 1010
  },
  {
   "cat": "読み上げ",
@@ -1376,17 +1378,17 @@
   "api": "公式API（MOSS API）",
   "url": "https://tech.ifeng.com/c/8ynJySa5XXo",
   "score": 4,
-  "why": "投票6位（Elo 1311）。Pro版の料金と公開範囲は未確認",
+  "why": "投票6位（Elo 1309）。Pro版の料金と公開範囲は未確認",
   "pts": 81,
   "prov": false,
   "parts": [
-   0.81,
+   0.8,
    0.5,
    1.0,
    1.0
   ],
   "vrank": 6,
-  "elo": 1311
+  "elo": 1309
  },
  {
   "cat": "動画",
@@ -1400,7 +1402,7 @@
   "api": "GUIのみ（API提供予定）",
   "url": "https://www.orcarouter.ai/blog/seedance-2-6-release-specs-pricing",
   "audio": "あり",
-  "score": 2,
+  "score": 3,
   "why": "投票3位（Elo 1238、Dreamina Seedance 2.6として照合）。品質は上位だが、公式APIを未確認の扱いで料金も第三者の換算",
   "pts": 62,
   "prov": false,
@@ -1426,17 +1428,17 @@
   "open": "非公開（重み公開は未確認）",
   "api": "公式API（プレビュー）",
   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
-  "why": "投票4位（Elo 1344）で安い。公開プレビュー。日本語対応は未確認",
-  "vrank": 4,
-  "elo": 1344,
+  "why": "投票2位（Elo 1348）で安い。公開プレビュー。日本語対応は未確認",
+  "vrank": 2,
+  "elo": 1348,
   "prov": false,
   "parts": [
-   0.94,
+   0.95,
    0.97,
    0.85,
    1.0
   ],
-  "pts": 93,
+  "pts": 94,
   "score": 5
  },
  {
@@ -1534,5 +1536,28 @@
   ],
   "kind": "効果音",
   "unit": "10秒あたり"
+ },
+ {
+  "cat": "動画",
+  "name": "EverWorld-Omni 1.0",
+  "vendor": "EverWorld",
+  "date": "2026-12",
+  "cost": "無料（重み公開・自分のGPUで実行）",
+  "usd": null,
+  "features": "MiniMax H3を調整した33Bモデル。文章・画像・最初と最後の画像・複数の参照から、音声つき動画を生成（1344×768、約5〜15秒）。6ステップの高速版とComfyUI対応。量子化版でも約32GBのファイル",
+  "open": "公開（MiniMax H3ライセンス。米国・EU・英国・韓国は対象外、年商2,000万ドル超は要許諾）",
+  "api": "ローカル実行（公式APIなし）",
+  "audio": true,
+  "score": 2,
+  "why": "無料で手元で動く音声つき動画。投票がなく品質は暫定。重いGPUが必要",
+  "pts": 60,
+  "prov": true,
+  "parts": [
+   0.5,
+   0.5,
+   0.6,
+   1.0
+  ],
+  "url": "https://github.com/everworld-games/EverWorld-Omni"
  }
 ]
