@@ -735,7 +735,7 @@
   "open": "非公開",
   "api": "公式APIなし（他社の中継サービスあり）",
   "url": "https://suno.com",
-  "score": 2,
+  "score": 3,
   "why": "一般向けの定番。ただし公式APIがない",
   "pts": 54,
   "prov": true,
@@ -1235,7 +1235,7 @@
   "vrank": 9,
   "elo": 1300,
   "pts": 87,
-  "score": 4
+  "score": 5
  },
  {
   "cat": "読み上げ",
@@ -1559,5 +1559,29 @@
    1.0
   ],
   "url": "https://github.com/everworld-games/EverWorld-Omni"
+ },
+ {
+  "cat": "読み上げ",
+  "kind": "読み上げ",
+  "name": "LongTail-TTS",
+  "vendor": "Sakana AI",
+  "date": "2026-12",
+  "cost": "モデル無料（非商用のみ・自分のGPUで実行）",
+  "unit": "1,000文字あたり",
+  "usd": null,
+  "features": "日本語専用の読み上げ。難読漢字や固有名詞（吾輩、麻布十番、〆切など）の読みの正確さを重視（開発元の評価で96.6%）。Qwen3-TTSベースの約1.9B。内蔵の話者は1人、24kHz。自然さは未評価",
+  "open": "重み公開（非商用ライセンス。生成した音声の商用利用も不可）",
+  "api": "ローカル実行（公式APIなし）",
+  "url": "https://huggingface.co/SakanaAI/longtail-tts",
+  "why": "日本語の難読語に強く無料。非商用のみで投票データもない",
+  "prov": true,
+  "parts": [
+   0.5,
+   0.5,
+   0.3,
+   1.0
+  ],
+  "pts": 53,
+  "score": 2
  }
 ]

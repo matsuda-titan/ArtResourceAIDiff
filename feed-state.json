@@ -62,5 +62,6 @@
  "動画 / Seedance 2.6 Flash": "$0.102/秒（720p）、$0.204（1080p）。BytePlusのAPI料金（提供予定）",
  "音楽・効果音 / Mirelo SFX 2.1": "$0.02/秒（ステレオ）。モノラルは$0.015/秒。Runway Dev・falの料金",
  "音楽・効果音 / ChatGPT Sound（音の生成）": "有料プラン内（Go以上・利用枠を消費、単価は未公表）",
- "動画 / EverWorld-Omni 1.0": "無料（重み公開・自分のGPUで実行）"
+ "動画 / EverWorld-Omni 1.0": "無料（重み公開・自分のGPUで実行）",
+ "読み上げ / LongTail-TTS": "モデル無料（非商用のみ・自分のGPUで実行）"
 }
