@@ -1123,7 +1123,7 @@
   "open": "非公開",
   "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
   "api": "公式API（Alibaba Cloud）",
-  "why": "投票1位（Elo 1360）。品質は最上位で料金も中程度。生成は遅め",
+  "why": "投票1位（Elo 1362）。品質は最上位で料金も中程度。生成は遅め",
   "prov": false,
   "parts": [
    1,
@@ -1133,7 +1133,7 @@
   ],
   "unit": "1,000文字あたり",
   "vrank": 1,
-  "elo": 1360,
+  "elo": 1362,
   "pts": 91,
   "score": 5
  },
@@ -1148,17 +1148,17 @@
   "open": "非公開",
   "url": "https://elevenlabs.io/pricing/api",
   "api": "公式API",
-  "why": "投票4位（Elo 1344）。v4とほぼ同じ品質で半額",
+  "why": "投票4位（Elo 1343）。v4とほぼ同じ品質で半額",
   "prov": false,
   "parts": [
-   0.94,
+   0.93,
    0.52,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
   "vrank": 4,
-  "elo": 1344,
+  "elo": 1343,
   "pts": 79,
   "score": 4
  },
@@ -1173,7 +1173,7 @@
   "open": "非公開（API専用）",
   "url": "https://fish.audio/blog/fish-audio-s3-pro/",
   "api": "公式API",
-  "why": "投票3位（Elo 1344）。安くて新しい。S2.1 Proの上位互換",
+  "why": "投票3位（Elo 1345）。安くて新しい。S2.1 Proの上位互換",
   "prov": false,
   "parts": [
    0.94,
@@ -1183,7 +1183,7 @@
   ],
   "unit": "1,000バイトあたり",
   "vrank": 3,
-  "elo": 1344,
+  "elo": 1345,
   "pts": 96,
   "score": 5
  },
@@ -1198,7 +1198,7 @@
   "open": "非公開",
   "url": "https://openrouter.ai/stepfun/stepaudio-3-tts",
   "api": "公式API",
-  "why": "投票7位（Elo 1309）。安い。料金の情報が割れている",
+  "why": "投票6位（Elo 1309）。安い。料金の情報が割れている",
   "prov": false,
   "parts": [
    0.8,
@@ -1207,7 +1207,7 @@
    0.55
   ],
   "unit": "1,000文字あたり",
-  "vrank": 7,
+  "vrank": 6,
   "elo": 1309,
   "pts": 85,
   "score": 4
@@ -1223,7 +1223,7 @@
   "open": "非公開",
   "url": "https://www.speechify.ai/",
   "api": "公式API",
-  "why": "投票9位（Elo 1300）。とても安い",
+  "why": "投票8位（Elo 1300）。とても安い",
   "prov": false,
   "parts": [
    0.77,
@@ -1232,7 +1232,7 @@
    0.7
   ],
   "unit": "1,000文字あたり",
-  "vrank": 9,
+  "vrank": 8,
   "elo": 1300,
   "pts": 87,
   "score": 5
@@ -1248,7 +1248,7 @@
   "open": "非公開",
   "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest",
   "api": "公式API",
-  "why": "投票10位（Elo 1297）。速さが強み。高め",
+  "why": "投票10位（Elo 1298）。速さが強み。高め",
   "prov": false,
   "parts": [
    0.76,
@@ -1258,7 +1258,7 @@
   ],
   "unit": "1,000文字あたり",
   "vrank": 10,
-  "elo": 1297,
+  "elo": 1298,
   "pts": 69,
   "score": 3
  },
@@ -1273,18 +1273,18 @@
   "open": "非公開",
   "url": "https://ai.google.dev/gemini-api/docs/pricing",
   "api": "公式API",
-  "why": "投票11位（Elo 1288）。100言語以上で安いが、年明けに倍額",
+  "why": "投票11位（Elo 1290）。100言語以上で安いが、年明けに倍額",
   "prov": false,
   "parts": [
-   0.72,
+   0.73,
    0.87,
    1.0,
    0.55
   ],
   "unit": "1,000文字あたり",
   "vrank": 11,
-  "elo": 1288,
-  "pts": 80,
+  "elo": 1290,
+  "pts": 81,
   "score": 4
  },
  {
@@ -1373,12 +1373,12 @@
   "cost": "Pro版の料金は未確認（同系のMOSS-TTS 2.0 Previewは0.2元/1万字符＝約$0.003/1,000文字）",
   "unit": "1,000文字あたり",
   "usd": null,
-  "features": "中国発のTTS。投票6位。同系の2.0 Previewは40言語以上、声のクローン、ストリーミング、拼音・音標での読み指定に対応",
+  "features": "中国発のTTS。投票7位。同系の2.0 Previewは40言語以上、声のクローン、ストリーミング、拼音・音標での読み指定に対応",
   "open": "非公開（旧MOSS-TTSはApache 2.0で公開）",
   "api": "公式API（MOSS API）",
   "url": "https://tech.ifeng.com/c/8ynJySa5XXo",
   "score": 4,
-  "why": "投票6位（Elo 1309）。Pro版の料金と公開範囲は未確認",
+  "why": "投票7位（Elo 1308）。Pro版の料金と公開範囲は未確認",
   "pts": 81,
   "prov": false,
   "parts": [
@@ -1387,8 +1387,8 @@
    1.0,
    1.0
   ],
-  "vrank": 6,
-  "elo": 1309
+  "vrank": 7,
+  "elo": 1308
  },
  {
   "cat": "動画",
@@ -1428,9 +1428,9 @@
   "open": "非公開（重み公開は未確認）",
   "api": "公式API（プレビュー）",
   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
-  "why": "投票2位（Elo 1348）で安い。公開プレビュー。日本語対応は未確認",
+  "why": "投票2位（Elo 1346）で安い。公開プレビュー。日本語対応は未確認",
   "vrank": 2,
-  "elo": 1348,
+  "elo": 1346,
   "prov": false,
   "parts": [
    0.95,
