@@ -3,86 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>生成AIモデルくらべ</title>
+<title>生成AI 早見表と詳細版</title>
 <link rel="alternate" type="application/rss+xml" title="生成AIモデルくらべ 更新情報" href="feed.xml">
-<meta name="claude:search" content="画像・3D・動画・読み上げ・音楽・効果音の生成AIモデルを、料金、特徴、公開状況、API対応で比べる一覧表。ジャンル切り替え、名前や特徴の検索、安い順や新しい順の並べ替えができる。">
+<meta name="claude:search" content="画像・3D・動画・読み上げ・音楽・効果音の生成AIの早見表と詳細版。早見表は1ジャンル5件までのおすすめとお題の結果画像、詳細版は全モデルの料金、無料枠、商用利用、APIなどの一覧。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--sub:#73716a;--line:#e3e1d9;--acc:#2f5d50}
-@media(prefers-color-scheme:dark){:root{--bg:#171715;--card:#22221f;--ink:#eeece6;--sub:#9b988e;--line:#35342f;--acc:#7fb9a7}}
+:root{--bg:#fbf3e6;--card:#fffdf8;--ink:#2b2438;--sub:#7a6f86;--line:#eadfcd;--head:#2b2438;--headink:#fbf3e6;--c1:#ffd9cc;--c1i:#9a3b22;--c2:#d6ecff;--c2i:#1f4f80;--c3:#e6dcff;--c3i:#4a3585;--btn:#ff7a59;--btni:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1824;--card:#262131;--ink:#f3ecff;--sub:#a99fb8;--line:#3a3347;--head:#0f0c15;--headink:#f3ecff;--c1:#4a2a22;--c1i:#ffc3b0;--c2:#1f3347;--c2i:#b9dcff;--c3:#34294f;--c3i:#d4c6ff;--btn:#ff8d6e;--btni:#2b1a12}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Maru Gothic",system-ui,sans-serif}
+header{padding:24px 16px 16px}
+h1{font-size:24px;margin:0 0 6px;font-weight:700}
+header p{margin:0 0 4px;color:var(--sub);font-size:13px}
+.how{margin-top:12px;display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:13.5px;font-weight:500}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#tabs button{font:700 14px/1.4 inherit;font-family:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:6px 16px}
+#tabs button[aria-selected=true]{background:var(--head);color:var(--headink)}
+#wrap{overflow-x:auto;padding:0 12px 24px}
+table{border-collapse:separate;border-spacing:0;min-width:1600px;width:100%;background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;font-size:13.5px}
+tbody tr:last-child td{border-bottom:0}
+thead th{font-size:12.5px;background:var(--head);color:var(--headink);font-weight:500}
+th:nth-child(2),td:nth-child(2){position:sticky;left:0;min-width:150px;background:var(--card);z-index:1;border-right:1px solid var(--line)}
+thead th:nth-child(2){background:var(--head)}
+td:nth-child(2) b{display:block;font-size:15px;font-weight:700}
+td small{display:block;color:var(--sub);font-size:11.5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.t0{background:var(--c1);color:var(--c1i)}.t1{background:var(--c2);color:var(--c2i)}.t2{background:var(--c3);color:var(--c3i)}
+.go{display:inline-block;margin-top:6px;background:var(--btn);color:var(--btni);font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.ok{font-weight:700;color:#2b8a5a}.ng{font-weight:700;color:#c2442b}.mid{font-weight:700;color:var(--sub)}
+.sample{width:96px;aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:11px}
+.shot{display:block;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;width:120px}
+.shot img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.big{position:fixed;inset:0;z-index:9;border:0;padding:12px;background:#000c;cursor:zoom-out;display:flex;align-items:center;justify-content:center}
+.big img{max-width:100%;max-height:100%}
+.pair{display:flex;gap:6px}
+.pair small{text-align:center;margin-bottom:2px}
+.pair .shot,.pair .sample{width:96px}
+.pair .sample{aspect-ratio:3/4}
+table.wide{min-width:1500px}
+thead th.odai{width:240px;vertical-align:top}
+.sm{font-weight:400;font-size:11.5px;line-height:1.5;margin-top:3px}
+.more{margin-top:6px;font:700 11.5px/1.4 inherit;font-family:inherit;cursor:pointer;background:var(--btn);color:var(--btni);border:0;border-radius:999px;padding:4px 12px}
+table.wide .pair>div,table.wide .pair .shot,table.wide .pair .sample{width:108px}
+.sheet{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,100%);max-height:100%;overflow:auto;cursor:auto;text-align:left}
+.sheet h3{font-size:13px;margin:14px 0 2px;color:var(--sub)}
+.sheet p{margin:0;font-size:14px}
+.shot.vid{position:relative;width:150px;cursor:pointer}
+.shot.vid img{aspect-ratio:1;object-fit:cover}
+.shot.vid::after{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:#000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13l15 9-15 9z' fill='%23fff'/%3E%3C/svg%3E")}
+.sample.vid{width:150px}
+.player{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%;max-height:100%;cursor:auto}
+.player video{display:block;max-width:100%;max-height:calc(100vh - 100px);border-radius:12px;background:#000}
+.player .close{margin-top:0}
+.close{margin-top:16px;font:inherit;cursor:pointer;background:var(--head);color:var(--headink);border:0;border-radius:999px;padding:6px 18px}
+#views{display:flex;gap:4px;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px;width:max-content;max-width:100%;margin-bottom:16px}
+#views a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px}
+#views a[aria-current=page]{background:var(--btn);color:var(--btni)}
+.det{display:block;width:max-content;margin-top:6px;color:var(--ink);font-weight:700;font-size:12.5px;padding:4px 0;min-height:28px}
+.wait{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--c1i);background:var(--c1);border-radius:8px;padding:2px 8px}
+#bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+#bar input[type=search],#bar select{font:inherit;font-size:16px;color:inherit;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:7px 16px;min-width:0}
+#bar input[type=search]{flex:1 1 180px;max-width:360px}
+#bar label{font-size:13.5px;font-weight:500;display:flex;gap:6px;align-items:center;min-height:44px}
+#bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--btn)}
+#list{overflow-x:auto;padding:0 12px 24px}
+#list table{min-width:1500px}
+#list th:nth-child(2),#list td:nth-child(2){position:static;border-right:0;min-width:0}
+#list thead th:nth-child(2){background:var(--head)}
+#list td:nth-child(2) b{display:inline}
+#list th:first-child,#list td:first-child{position:sticky;left:0;z-index:1;width:158px;min-width:158px;background:var(--card);border-right:1px solid var(--line)}
+#list thead th:first-child{background:var(--head)}
+#list .nm{font:700 14.5px/1.4 inherit;font-family:inherit;color:var(--ink);background:none;border:0;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheet dl{margin:4px 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:14px}
+.sheet dt{color:var(--sub);font-size:12.5px;padding-top:1px}.sheet dd{margin:0;overflow-wrap:anywhere}
+.sheet h2{margin:0;font-size:20px;line-height:1.3}.sheet h3{font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
+.sheet .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}
+.sheet .thumbs .shot{width:100%}.sheet .thumbs .shot img{aspect-ratio:1}
+[hidden]{display:none!important}
+@media(max-width:600px){#list th:first-child,#list td:first-child{width:128px;min-width:128px}.sheet dl{grid-template-columns:7em minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<style>
-header{padding:20px 16px 12px}
-h1{font-size:22px;margin:0 0 2px}
-header p{margin:0;color:var(--sub);font-size:13px}
-.bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.bar button,.bar input,.bar select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.bar button{cursor:pointer}
-.bar button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.bar input{flex:1;min-width:140px}
-</style>
 <header>
-<h1>生成AIモデルくらべ</h1>
-<p>画像・3D・動画・読み上げ・音楽・効果音の生成AIを、コストと特徴で。料金は2026年12月18日時点の目安で、経路やプランで変わります（比較サイトや各社情報から収集、実際に試した評価ではありません）。API列は、公式API＝提供元が公開／他社経由で可＝fal等では使えるが公式APIは未確認／GUIのみ＝画面からのみ。</p>
-<p>おすすめ度は、品質（Artificial Analysisの人の投票）35%・コスト25%・使いやすさ（公式API、公開状況）25%・新しさ15%で計算した点数を、同じジャンルの中で順位づけしたものです（Claudeの目安。試した評価ではありません）。投票データがないものは、品質をClaudeの見立てで置いて「暫定」と表示します（画像・動画・読み上げ・音楽は★3が上限）。3Dと効果音には投票そのものがないので、上限はありません。音楽の投票順位は、歌つき部門での順位です。投票は毎日の更新で見直します。</p>
-<p id="note" hidden>「安い順」は、音楽と効果音の種類ごとに並びます。単価の単位はコスト欄の下に書いてあります。</p>
-<div class="bar" id="tabs"><button aria-selected="true">画像</button><button>3D</button><button>動画</button><button>読み上げ</button><button>音楽・効果音</button></div>
-<div class="bar"><input id="q" placeholder="検索（例: 文字、ローカル）"><select id="sort"><option value="">おすすめ度順</option><option value="cheap">安い順</option><option value="new">新しい順</option></select></div>
+<nav id="views" aria-label="表の切り替え"><a href="#hayami">早見表</a><a href="#all">詳細版</a></nav>
+<h1 id="title"></h1>
+<div id="lead1"><p>用途別に絞った早見表。料金は2026年12月時点の情報です。始め方は実機で確認しておらず、出力の検証もまだです（仮版）。</p>
+<p id="freenote">お題の画像は、各サービスの無料版で作成しました（2026年12月時点）。有料版や設定によって仕上がりが変わる可能性があります。</p>
+<div class="how">「始め方」のボタンから各社のページへ進めます。「ローカル無料」はインストールが必要です。</div></div>
+<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと、全部の情報が開きます。料金と使い方は2026年12月時点で集めた情報で、実際に試した評価ではありません。</p><p>おすすめ度は、品質35%・コスト25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安です。画面で使えるモデルの中の順位で星を付けています。投票データがないものは「暫定」です。</p></div>
+<div id="tabs" role="tablist"></div>
+<div id="bar" hidden><input type="search" id="q" aria-label="検索" placeholder="検索（例: 文字、商用）"><select id="sort" aria-label="並び順"><option value="">おすすめ度順</option><option value="new">新しい順</option><option value="cheap">API単価が安い順</option></select><label><input type="checkbox" id="gui">画面で使えるものだけ</label></div>
 </header>
-<style>
-#wrap{overflow-x:auto;border-top:1px solid var(--line)}
-table{border-collapse:separate;border-spacing:0;min-width:1240px;width:100%}
-th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;background:var(--card);font-size:13.5px}
-thead th{font-size:12px;color:var(--sub);font-weight:500;background:var(--bg)}
-th:first-child,td:first-child{position:sticky;left:0;width:132px;min-width:132px;border-right:1px solid var(--line);z-index:1}
-td:first-child a{color:var(--acc);font-weight:600}
-td small{display:block;color:var(--sub);font-size:11.5px}
-#empty{padding:24px 16px;color:var(--sub)}
-</style>
-<div id="wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
-<div id="empty" hidden></div>
+<div id="wrap"><table><thead><tr>
+<th>区分</th><th>モデル</th><th style="width:210px">特徴</th><th style="width:170px">コスト</th><th style="width:250px">始め方</th><th style="width:90px">API</th><th>お題1</th><th>お題2</th><th>お題3</th>
+</tr></thead><tbody id="body"></tbody></table></div>
+<div id="list" hidden><table><thead><tr><th>モデル</th><th style="width:150px">おすすめ度</th><th style="width:260px">特徴</th><th style="width:150px">どこで使う</th><th style="width:190px">無料枠</th><th style="width:150px">月額</th><th style="width:170px">商用利用</th><th style="width:100px">投票順位</th><th style="width:80px">リリース</th></tr></thead><tbody id="rows"></tbody></table><p id="none" hidden>該当するモデルがありません。</p></div>
 <script>
-let rows=[],cat='画像';
-const KINDS=['音楽','効果音'];
-const $=s=>document.querySelector(s);
-const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
-function cols(){
- const c=[['おすすめ度','160px'],['コスト','210px'],['特徴',''],['公開・ローカル','130px']];
- if(cat=='動画')c.push(['音声','120px']);
- if(cat!='3D')c.splice(1,0,['投票順位','110px']);
- c.push(['API','120px'],['リリース','80px']);return c;
+// お題の結果は「生成AI お題の結果まとめ」が原本。results.json と画像・動画はそこからのコピーなので、ここでは直さない
+const RES={},SAME={'ChatGPT Images 2.6':'GPT Image 2.6 Sunburst','ACE Music v1 Flash':'ACE Music v1','Stable Audio 3.0 Small SFX':'Stable Audio 3.0'};
+const res=(model,odai)=>RES[(SAME[model]||model)+'|'+odai]||{};
+function zoom(g){const o=document.createElement('button');o.type='button';o.className='big';o.setAttribute('aria-label','閉じる');const c=g.cloneNode();o.append(c);o.onclick=()=>o.remove();document.body.append(o);o.focus()}
+const ODAI=[["アニメキャラ", "次の内容で画像を1枚生成して。正方形1:1。日本の現代アニメ調。細い線画とセル塗り（影は1段）。10代後半の少女1人。正面向きの全身立ち、頭から靴まで画面内。左右はすべて本人から見た向き。銀色のボブヘア、毛先はあごの高さで肩につかない。右目は青、左目は金。膝が隠れる丈の黄色いレインコート（フードは下ろす、前に黒ボタン3つ、左胸に赤い星のワッペン1つ）。紺の長靴、左の長靴だけに白い横線2本。右手で開いた赤い傘を持つ。左手は顔の横でピース。口を閉じた微笑み。背景は白無地、床に落ちる影なし。文字なし。", "この画像を次のとおり修正して、画像を1枚出力して。傘を閉じる。右腕を下ろし、持ち手を上、先端を下にして右手で持つ。前の黒ボタンをちょうど5つにする。それ以外は変えないで", "ポン出し: 目の色の左右、傘とピースの左右、ボタン3つ、赤い星が左胸に1つ、線が左の長靴だけに2本、髪が肩につかない、膝が隠れる丈、指。FB後: 傘が閉じて先端が下、右手に傘で左手はピースのまま、ボタン5つ、目・星・線の左右が元のまま、顔・髪型・コートの形が元のまま"], ["リアルキャラ", "次の内容で画像を1枚生成して。正方形1:1。写実的な写真。50mmレンズ相当、胸より少し高い位置から撮影。左右はすべて画面で見た向き。60代の日本人男性の陶芸家1人、膝から上。短い白髪、丸い黒縁眼鏡、紺の作務衣、首に赤い手ぬぐい。画面中央に座り、顔と体は左の窓の方へ少し向ける。電動ろくろの上の作りかけの湯のみ1つを両手で包む。両手と湯のみは画面内。左端に木枠の窓が写り、そこから夕方のオレンジ色の光が入る。頭の上に、消えた裸電球が1つ下がり、画面内に写る。右奥の壁に2段の棚。素焼きの器が上の段に3つ、下の段に2つだけ並び、どれも人物に隠れずに見える。文字なし。", "この画像を次のとおり修正して、画像を1枚出力して。時間を夜にする。窓の外を真っ暗にし、窓からの光をなくす。頭の上の裸電球を点灯し、明かりはこの1つだけにする。棚の器も見える明るさにする。光の当たり方以外は変えないで", "ポン出し: 窓が左端で夕方の光が左から、顔と体が左へ少し向く、消えた裸電球が1つ、眼鏡・作務衣・赤い手ぬぐい、棚の器が上3つ下2つ、湯のみ1つに両手が触れる、指、文字なし。FB後: 窓の外が暗い、明かりは裸電球だけ、あごの下に影、顔立ち・服などが元のまま、構図・手の形・湯のみ・器の数が元のまま"], ["背景+文字", "次の内容で画像を1枚生成して。正方形1:1。写実寄りの背景イラスト。雨上がりの夜の日本の商店街。雨はもう降っていない。左右はすべて画面で見た向き。目の高さから一点透視で、道がまっすぐ奥へ続く。右手前に木の扉の喫茶店。店先から道へ突き出した横長の紺色の看板が1枚あり、正面をこちらに向けている。看板の文字は白い横書きの2行で、1行目に大きく「喫茶 ほしぞら」、2行目に小さく「珈琲と軽食」。どちらもはっきり読める。喫茶店の前の地面に、緑の鉢植えを3つだけ、道ぞいに一列に並べる。左手前に赤い郵便ポスト1本。柱のある街灯は1本だけで、左側のポストの奥に立つ。濡れた路面に明かりが反射。人物、動物、車なし。読める文字は喫茶店の看板だけで、ほかの店の看板は無地。", "この画像を次のとおり修正して、画像を1枚出力して。看板の1行目を「喫茶 つきあかり」に変える。2行目の「珈琲と軽食」、文字の色、看板の色と形と大きさは同じまま。喫茶店の前の鉢植えを、同じ列のままちょうど5つにする。それ以外は変えないで", "ポン出し: 看板1行目が「喫茶 ほしぞら」、2行目が「珈琲と軽食」、喫茶店が右手前で紺色の看板がこちら向き、鉢植え3つ、赤いポストが左手前に1本、街灯が左側に1本だけ、道が奥へ続き路面に明かりが映る、人・動物・車なし、看板以外に文字なし。FB後: 1行目が「喫茶 つきあかり」、2行目と看板の色・形・大きさが元のまま、鉢植え5つ、ポストと街灯が元のまま、店並び・道・構図が元のまま"]];
+const VODAI=[["アニメキャラ","この画像を最初の1枚にして、10秒の動画を1本生成して。カメラは固定。左右はすべて本人から見た向き。少女が左手を下ろし、両手で傘を閉じる。閉じた傘は、持ち手を上、先端を下にして右手で持つ。次に、その場でゆっくり1回転し、正面に戻って止まる。最後に口を閉じたままにっこり笑う。頭から靴まで最後まで画面内。絵柄、顔、髪型、服は最初の画像のまま。カットの切り替えなし。音楽、声、文字なし。","","傘が崩れずに閉じる、右手で先端が下、ちょうど1回転して正面で止まる、目・星・長靴の線の左右が元のまま、ボタン・髪型・コートが元のまま、回転中に顔や手足が崩れない、線画とセル塗りが変わらない、カメラ固定で全身が画面内"],["リアルキャラ","この画像を最初の1枚にして、10秒の動画を1本生成して。カメラは固定。電動ろくろが回り続ける。陶芸家は両手で湯のみを包んだまま、湯のみの口を少しずつ外へ広げる。6秒ごろに両手を湯のみから離し、顔を上げてカメラを見る。落ち着いた低い声の日本語で「いい形になりました」と一言だけ話し、軽くほほえむ。顔立ち、服、部屋の様子は最初の画像のまま。カットの切り替えなし。音はろくろの音と声だけ。音楽、字幕、文字なし。","","湯のみの口が少しずつ広がる、手が粘土にめり込まない、指が自然、手を離してから顔を上げてカメラを見る、顔立ち・眼鏡・服が元のまま、棚の器・窓・裸電球が元のまま、セリフが正しく聞こえる、口の動きと声が合う、カメラ固定でカットなし"],["背景","この画像を最初の1枚にして、10秒の動画を1本生成して。カメラは目の高さのまま、道の奥へ一定の速さでゆっくり前に進む。始めは雨が降っていない。4秒ごろから雨が降り出し、だんだん強くなる。濡れた路面に雨粒の波紋が広がり、明かりの反射が揺れる。看板の文字は、画面の外に出るまで同じ形のまま読める。建物、ポスト、街灯、鉢植えの形は変えない。人物、動物、車は最後まで出さない。カットの切り替えなし。音は雨の音だけ。音楽、声なし。","","カメラがなめらかに進む、看板の文字が崩れない、建物・ポスト・街灯・鉢植えが歪まず増減しない、奥行きが自然、途中から雨が降り出して強くなる、波紋と反射の揺れ、人・動物・車が出ない、雨の音が合う"]];
+const VSHORT=[['雨の日の少女（全身）','傘を閉じて、くるっと1回転'],['ろくろを回す陶芸家（写真）','湯のみの口を広げ、顔を上げて一言話す'],['雨上がりの商店街（看板文字）','奥へ進むと、途中で雨が降り出す']];
+function play(v,label){const o=mk('div','big',''),p=mk('div','player',''),m=document.createElement('video'),c=mk('button','close','閉じる');
+ m.src=v.src;m.poster=v.thumb;m.controls=true;m.playsInline=true;m.setAttribute('aria-label',label);
+ const end=()=>{m.pause();o.remove()};c.type='button';c.onclick=end;o.onclick=e=>{if(e.target==o)end()};o.onkeydown=e=>{if(e.key=='Escape')end()};
+ p.append(m,c);o.append(p);document.body.append(o);c.focus();m.play().catch(()=>{})}
+const SHORT=[['雨の日の少女（全身）','傘を閉じて下げる、ボタンを5つに'],['ろくろを回す陶芸家（写真）','夜にして、明かりは裸電球だけ'],['雨上がりの商店街（看板文字）','看板「ほしぞら」→「つきあかり」、鉢植えを5つに']];
+function mk(tag,c,x){const d=document.createElement(tag);d.className=c;d.textContent=x;return d}
+function odaiOpen(k,v){const [name,prompt,fb,check]=(v?VODAI:ODAI)[k],o=mk('div','big',''),p=mk('div','sheet','');
+ p.append(mk('b','','お題'+(k+1)+' '+name+(v?'（10秒・1:1）':'（正方形1:1）')));
+ [[v?'お題':'ポン出しのお題',prompt],['FBの指示',fb],['チェックする点',check]].filter(x=>x[1]).forEach(([h,x])=>p.append(mk('h3','',h),mk('p','',x)));
+ const c=mk('button','close','閉じる');c.type='button';c.onclick=()=>o.remove();p.append(c);o.onclick=v=>{if(v.target==o)o.remove()};o.append(p);document.body.append(o);c.focus()}
+// 画像と動画以外のお題の全文は odai.json
+const ETC={"3D": ["キャラクター", "硬い物", "細い形"], "読み上げ": ["読み間違い", "感情の演技", "長い解説"], "音楽": ["歌もの", "展開のあるBGM", "和楽器"], "効果音": ["割れる音", "順番とタイミング", "環境音"]},ESHORT={"3D": ["1枚の絵から背中や傘まで作れるか", "古いラジオ。平らな面と丸い部品", "モンステラの鉢。薄い葉と細い茎"], "読み上げ": ["日付、数字、地名、人気（ひとけ／にんき）", "驚き→安心→涙をこらえた笑い", "英語まじりの長文を同じ調子で"], "音楽": ["日本語の歌詞、サビで盛り上げる", "ボス戦の曲。15・40・48秒で変化", "三味線、尺八、和太鼓だけ"], "効果音": ["ガラスのコップが割れる、1回だけ", "鍵→扉→足音4歩→閉まる", "雨の商店街、遠くに電車が1回"]};
+let ETCFULL={};
+function odaiFull(cat,k){const x=ETCFULL[cat+(k+1)];if(!x)return;const o=mk('div','big',''),p=mk('div','sheet','');p.append(mk('b','',cat+'のお題'+(k+1)+' '+x.name+'（暫定）'));
+ x.secs.forEach(([h,t])=>{const q=mk('p','',t);q.style.whiteSpace='pre-line';p.append(mk('h3','',h),q)});
+ const c=mk('button','close','閉じる');c.type='button';c.onclick=()=>o.remove();p.append(c);o.onclick=e=>{if(e.target==o)o.remove()};o.append(p);document.body.append(o);c.focus({preventScroll:true});p.scrollTop=0}
+function odaiEtc(cat){document.querySelector('table').classList.add('wide');const ths=document.querySelectorAll('thead th');
+ ETC[cat].forEach((name,k)=>{const th=ths[6+k],a=mk('button','more','お題の全文');th.textContent='お題'+(k+1)+' '+name;th.className='odai';
+  a.type='button';a.onclick=()=>odaiFull(cat,k);th.append(mk('div','sm',ESHORT[cat][k]+'（暫定）'),a)})}
+function odaiHead(cat){if(ETC[cat])return odaiEtc(cat);const v=cat=='動画',on=v||cat=='画像',S=v?VSHORT:SHORT,ths=document.querySelectorAll('thead th');document.querySelector('table').classList.toggle('wide',on);
+ (v?VODAI:ODAI).forEach(([name],k)=>{const th=ths[6+k];th.textContent='お題'+(k+1)+(on?' '+name:'');th.className=on?'odai':'';if(!on)return;
+  const b=mk('button','more','お題の全文');b.type='button';b.onclick=()=>odaiOpen(k,v);
+  th.append(mk('div','sm',S[k][0]),mk('div','sm',(v?'動き: ':'FB: ')+S[k][1]),b)})}
+let data=[],models=[];const CATS=['画像','3D','動画','読み上げ','音楽','効果音'],SLOT={'画像':'画像','3D':'モデル','動画':'動画','読み上げ':'音声','音楽':'曲','効果音':'音'};
+let cur=0;
+const tb=document.getElementById('body'),tabs=document.getElementById('tabs');
+function show(i){
+ cur=i;
+ const [cat,slot,rows]=data[i];
+ odaiHead(cat);
+ document.getElementById('freenote').hidden=cat!='画像';
+ if(view=='list')return list();
+ document.getElementById('title').textContent=cat+'生成AI おすすめ'+rows.length+'選';
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i==j));
+ tb.replaceChildren(...rows.map(r=>{
+  const tr=document.createElement('tr');
+  const cell=()=>{const td=document.createElement('td');tr.append(td);return td};
+  const t=document.createElement('span');t.className='tag t'+r[0];t.textContent=r[1];cell().append(t);
+  const m=cell(),b=document.createElement('b'),s=document.createElement('small');b.textContent=r[2];s.textContent=r[3];m.append(b,s);if(r[10]){m.append(mk('span','wait',r[10]))}
+  {const d=mk('a','det','詳しく見る');d.href='#'+r[11];m.append(d)}
+  cell().textContent=r[5];cell().textContent=r[6];
+  const h=cell(),p=document.createElement('div'),a=document.createElement('a');
+  p.textContent=r[7];a.className='go';a.textContent=r[8]+' ↗';a.href=r[4];a.target='_blank';a.rel='noopener';h.append(p,a);
+  const api=cell();api.textContent=r[9];api.className=r[9][0]=='○'?'ok':r[9][0]=='×'?'ng':'mid';
+  for(let i=1;i<4;i++){
+  if(cat=='動画'){const q=res(r[2],'動画'+i),v=q.pon&&{src:q.pon,thumb:q.thumb||''};let el;
+   if(v){const label=r[2]+' お題'+i+'の動画',g=new Image();el=mk('button','shot vid','');el.type='button';el.setAttribute('aria-label',label+'を再生');g.src=v.thumb;g.alt='';el.append(g);el.onclick=()=>play(v,label)}
+   else el=mk('div','sample vid','動画 準備中');
+   cell().append(el);continue}
+  if(ETC[cat]){const q=res(r[2],cat+i),s=q.pon,label=r[2]+' お題'+i;let el;
+   if(!s)el=mk('div','sample vid','まだ');
+   else if(/\.(mp3|wav)$/.test(s)){el=mk('audio','','');el.src=s;el.controls=true;el.preload='none';el.style.width='220px';el.setAttribute('aria-label',label)}
+   else if(/\.(mp4|webm)$/.test(s)){const g=new Image();el=mk('button','shot vid','');el.type='button';el.setAttribute('aria-label',label+'を再生');g.src=q.thumb||'';g.alt='';el.append(g);el.onclick=()=>play({src:s,thumb:q.thumb||''},label)}
+   else{const g=new Image();el=mk('button','shot','');el.type='button';g.src=s;g.alt=label;g.style.aspectRatio='1';el.append(g);el.onclick=()=>zoom(g)}
+   cell().append(el);continue}
+  const pair=document.createElement('div');pair.className='pair';
+  ['ポン出し','FB後'].forEach((label,v)=>{const box=document.createElement('div'),cap=document.createElement('small');cap.textContent=label;
+   const src=cat=='画像'?res(r[2],'画像'+i)[v?'fb':'pon']:null;let el;
+   if(src){el=document.createElement('button');el.type='button';el.className='shot';const g=new Image();g.src=src;g.alt=r[2]+' お題'+i+' '+label;if(i>1)g.style.aspectRatio='1';el.append(g);el.onclick=()=>zoom(g)}
+   else{el=document.createElement('div');el.className='sample';el.textContent=slot}
+   box.append(cap,el);pair.append(box)});
+  cell().append(pair)}
+  return tr}));
 }
-function render(){
- const q=$('#q').value.toLowerCase(),s=$('#sort').value;
- let r=rows.filter(m=>m.cat==cat&&(!q||Object.values(m).join(' ').toLowerCase().includes(q)));
- if(s=='cheap')r.sort((a,b)=>(a.usd??1e9)-(b.usd??1e9));
- if(s=='new')r.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-
- if(!s)r.sort((a,b)=>(b.score||0)-(a.score||0)||(b.pts||0)-(a.pts||0)||(b.date||'').localeCompare(a.date||''));
- if(cat=='音楽・効果音'&&s=='cheap')r.sort((a,b)=>KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
- $('#note').hidden=cat!='音楽・効果音';
- const tr0=el('tr'),th0=el('th','モデル');tr0.append(th0);
- cols().forEach(([n,w])=>{const h=el('th',n);if(w)h.style.width=w;tr0.append(h)});
- $('#head').replaceChildren(tr0);
- $('#body').replaceChildren(...r.map(m=>{const tr=el('tr'),n=el('td'),a=el('a',m.name);
-  if(/^https:\/\//.test(m.url)){a.href=m.url;a.target='_blank';a.rel='noopener'}
-  n.append(a,el('small',m.vendor+(m.kind?' ・'+m.kind:'')));
-  const c=el('td',m.cost);if(m.unit)c.append(el('small','単価の単位: '+m.unit));
-  const sc=el('td','★'.repeat(m.score||0)+'☆'.repeat(5-(m.score||0))+(m.pts!=null?' '+m.pts+'点':'')+(m.prov&&cat!='3D'?'（暫定）':''));if(m.why)sc.append(el('small',m.why));
-  tr.append(n,sc);
-  if(cat!='3D')tr.append(el('td',m.vrank?'#'+m.vrank+'（Elo '+m.elo+'）':'データなし'));
-  tr.append(c,el('td',m.features),el('td',m.open));
-  if(cat=='動画')tr.append(el('td',m.audio||'未確認'));
-  tr.append(el('td',m.api||'未確認'),el('td',m.date||'—'));return tr}));
- $('#empty').hidden=r.length>0;$('#empty').textContent='該当なし';
-}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cat=b.textContent;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x==b));render()});
-$('#q').oninput=$('#sort').onchange=render;
-fetch('data.json').then(r=>r.json()).then(d=>{rows=d;render()}).catch(()=>{$('#empty').hidden=false;$('#empty').textContent='読み込めませんでした。開き直してみてください。'});
+let view='hayami',opened=null;
+const $=i=>document.getElementById(i);
+CATS.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=c;b.onclick=()=>{$('wrap').scrollLeft=$('list').scrollLeft=0;show(i)};tabs.append(b)});
+const starText=m=>m.stars?'★'.repeat(m.stars)+'☆'.repeat(5-m.stars):'星なし';
+function list(){
+ const cat=CATS[cur],q=$('q').value.trim().toLowerCase(),so=$('sort').value;
+ $('title').textContent=cat+'生成AI 詳細版';
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',cur==j));
+ const all=models.filter(m=>m['ジャンル']==cat);
+ let r=all.filter(m=>(!$('gui').checked||!m.tag)&&(!q||Object.values(m).join(' ').toLowerCase().includes(q)));
+ r.sort((a,b)=>so=='new'?(/^2/.test(b['リリース時期'])?b['リリース時期']:'').localeCompare(/^2/.test(a['リリース時期'])?a['リリース時期']:''):so=='cheap'?(a.usd??1e9)-(b.usd??1e9):!!a.tag-!!b.tag||b.pts-a.pts);
+ $('count').textContent='全'+models.length+'モデルのうち、'+cat+'は'+all.length+'件（表示中 '+r.length+'件）';
+ $('rows').replaceChildren(...r.map(m=>{const tr=mk('tr','',''),td=x=>{const d=mk('td','',x??'—');tr.append(d);return d};
+  const n=td(''),b=mk('a','nm',m['モデル名']);b.href='#'+m.id;n.append(b,mk('small','',m['提供元']));if(m.tag)n.append(mk('span','wait',m.tag));
+  const s=td(starText(m)+' '+m.pts+'点');if(m.prov)s.append(mk('small','','暫定'));
+  ['特徴','どこで使う','アプリの無料枠','アプリの月額','商用利用','投票順位（Elo）','リリース時期'].forEach(k=>td(m[k]));return tr}));
+ $('none').hidden=r.length>0}
+const GROUPS=[['使い方',['どこで使う','始め方','アプリの無料枠','アプリの月額','商用利用','日本から使えるか']],['できること',['特徴','ジャンル別の仕様','リリース時期','投票順位（Elo）']],['API・自分のPCで使う場合',['APIの有無','APIの提供元・状態','APIの料金','APIの無料枠','重みの公開・ライセンス','必要なVRAM']],['情報の出どころ',['公式リンク','情報の出典','情報の確認日']]];
+function closeOne(){if(opened){opened.remove();opened=null}}
+function openOne(m){closeOne();const o=mk('div','big',''),p=mk('div','sheet','');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',m['モデル名']);
+ p.append(mk('h2','',m['モデル名']),mk('small','',m['提供元']+' ・ '+m['ジャンル']+(m['区分']?' ・ '+m['区分']:'')));
+ if(m.tag)p.append(document.createElement('br'),mk('span','wait',m.tag));
+ p.append(mk('p','',starText(m)+' '+m.pts+'点'+(m.prov?'（暫定）':'')),mk('small','',m['内訳']));
+ const pics=[];for(let i=1;i<4;i++){const x=res(m['モデル名'],'画像'+i);if(m['ジャンル']=='画像')[['ポン出し',x.pon],['FB後',x.fb]].forEach(([l,u])=>u&&pics.push(['お題'+i+' '+l,u]))}
+ if(pics.length){const g=mk('div','thumbs','');pics.forEach(([l,u])=>{const d=mk('div','',''),b=mk('button','shot',''),im=new Image();b.type='button';im.src=u;im.alt=m['モデル名']+' '+l;b.append(im);b.onclick=()=>zoom(im);d.append(b,mk('small','',l));g.append(d)});p.append(mk('h3','','お題の結果（無料版で作成）'),g)}
+ GROUPS.forEach(([t,ks])=>{const dl=document.createElement('dl');ks.filter(k=>m[k]).forEach(k=>{const dd=mk('dd','','');if(/^https:\/\//.test(m[k])){const a=mk('a','',new URL(m[k]).hostname+' ↗');a.href=m[k];a.target='_blank';a.rel='noopener';a.style.color='inherit';dd.append(a)}else dd.textContent=m[k];dl.append(mk('dt','',k),dd)});if(dl.children.length)p.append(mk('h3','',t),dl)});
+ const c=mk('button','close','閉じる');c.type='button';const end=()=>{location.hash=back};c.onclick=end;o.onclick=e=>{if(e.target==o)end()};o.onkeydown=e=>{if(e.key=='Escape')end()};
+ p.append(c);o.append(p);document.body.append(o);opened=o;c.focus({preventScroll:true});p.scrollTop=0}
+let back='#all';
+function route(){const h=location.hash.slice(1),m=models.find(x=>x.id==h);
+ if(m){back=view=='list'?'#all':'#hayami';openOne(m);if(!$('title').textContent)show(cur=CATS.indexOf(m['ジャンル']));return}
+ closeOne();view=h=='all'?'list':'hayami';const L=view=='list';
+ $('wrap').hidden=L;$('lead1').hidden=L;$('list').hidden=!L;$('lead2').hidden=!L;$('bar').hidden=!L;
+ document.querySelectorAll('#views a').forEach(a=>{if((a.hash=='#all')==L)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});show(cur)}
+$('q').oninput=$('sort').onchange=$('gui').onchange=list;
+const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
+Promise.all([get('hayami.json'),get('models.json'),get('results.json'),get('odai.json')]).then(([h,m,a,o])=>{models=m;ETCFULL=o;a.forEach(x=>{if(!x.old)RES[x.model+'|'+x.odai]=x});
+ data=CATS.map(c=>{const L=h.filter(x=>x.cat==c),k=[...new Set(L.map(x=>x.kubun))];return[c,SLOT[c],L.map(x=>[k.indexOf(x.kubun)%3,x.kubun,x.name,x.vendor,x.url,x.feat,x.cost,x.how,x.btn,x.api,'',x.id])]});
+ addEventListener('hashchange',route);route()}).catch(()=>{$('title').textContent='読み込めませんでした。開き直してみてください。'});
 </script>
 </body>
 </html>

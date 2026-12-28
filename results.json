@@ -1,0 +1,9 @@
+[
+{"model": "Nano Banana 3", "odai": "画像1", "ver": "第2版", "date": "2026-12-24", "by": "無料版", "pon": "img/nanobanana3-odai1.jpg", "fb": "img/nanobanana3-odai1-fb.jpg"},
+{"model": "Nano Banana 3", "odai": "画像2", "ver": "第2版", "date": "2026-12-24", "by": "無料版", "pon": "img/nanobanana3-odai2.jpg", "fb": "img/nanobanana3-odai2-fb.jpg"},
+{"model": "Nano Banana 3", "odai": "画像3", "ver": "第2版", "date": "2026-12-24", "by": "無料版", "pon": "img/nanobanana3-odai3.jpg", "fb": "img/nanobanana3-odai3-fb.jpg"},
+{"model": "FLUX 3.1 Image", "odai": "画像1", "ver": "第2版", "date": "2026-12-24", "by": "無料版", "pon": "img/flux31-odai1.jpg", "fb": "img/flux31-odai1-fb.jpg"},
+{"model": "FLUX 3.1 Image", "odai": "画像2", "ver": "第2版", "date": "2026-12-24", "by": "無料版", "pon": "img/flux31-odai2.jpg", "fb": "img/flux31-odai2-fb.jpg"},
+{"model": "FLUX 3.1 Image", "odai": "画像3", "ver": "第2版", "date": "2026-12-24", "by": "無料版", "pon": "img/flux31-odai3.jpg", "fb": "img/flux31-odai3-fb.jpg"},
+{"model": "GPT Image 2.6 Sunburst", "odai": "画像1", "ver": "第1版", "old": true, "date": "2026-12-24", "by": "ChatGPTの無料版", "pon": "img/gptimage26-odai1-v1.jpg", "fb": "img/gptimage26-odai1-v1-fb.jpg"}
+]
