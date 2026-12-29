@@ -42,8 +42,8 @@ def read(path):
         o["内訳"] = d["おすすめの理由"]
         o["usd"], o["unit"] = price[n]
         if d["画面で使える"] != "○":
-            dev = d["APIの有無"] == "APIのみ" or "コマンド" in (d["どこで使う"] or "")
-            o["tag"] = "開発者向け" if dev else "画面で使えるか確認中"
+            if d["APIの有無"] == "APIのみ" or "コマンド" in (d["どこで使う"] or ""):
+                o["tag"] = "開発者向け"
         models.append(o)
         if d["早見表に載せる"] == "○":
             b, a = cell["始めるボタン"], d["APIの有無"]

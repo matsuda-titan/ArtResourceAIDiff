@@ -81,6 +81,10 @@ table.wide .pair>div,table.wide .pair .shot,table.wide .pair .sample{width:108px
 .sheet .thumbs .shot{width:100%}.sheet .thumbs .shot img{aspect-ratio:1}
 [hidden]{display:none!important}
 @media(max-width:600px){#list th:first-child,#list td:first-child{width:128px;min-width:128px}.sheet dl{grid-template-columns:7em minmax(0,1fr)}}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13px;margin:4px 0 12px}
+.bars i{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bars i b{display:block;height:100%;border-radius:99px;background:var(--btn)}
+.bars span:nth-child(3n){text-align:right;font-weight:700}
 </style>
 </head>
 <body>
@@ -89,9 +93,9 @@ table.wide .pair>div,table.wide .pair .shot,table.wide .pair .sample{width:108px
 <h1 id="title"></h1>
 <div id="lead1"><p>用途別に絞った早見表。料金は<span class="asof"></span>に確認した情報です。始め方は実機で確認しておらず、出力の検証もまだです（仮版）。</p>
 <p id="freenote">お題の画像は、各サービスの無料版で作成しました（2026年12月24日）。有料版や設定によって仕上がりが変わる可能性があります。</p></div>
-<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと、全部の情報が開きます。料金と使い方は<span class="asof"></span>に集めた情報です。</p><p>おすすめ度は、評判35%・コスト25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安で、実際に試した評価ではありません。画面で使えるモデルの中の順位で星を付けています。</p><p>評判は、生成結果を見比べる<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener" style="color:inherit">Artificial Analysis</a>の投票から付けた点です（読み上げは英語の投票）。投票がないものは、公開情報から付けた仮の値です。お題で試した結果は点に入れず、画像で載せています。</p></div>
+<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと、全部の情報が開きます。料金と使い方は<span class="asof"></span>に集めた情報です。</p><p>おすすめ度は、評判35%・安さ25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安で、実際に試した評価ではありません。星は、同じ組のモデルの中での順位です（読み上げ・音楽・効果音はまとめて1組）。</p><p>評判は、生成結果を見比べる<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener" style="color:inherit">Artificial Analysis</a>の投票から付けた点です（読み上げは英語の投票）。投票がないものは、公開情報から付けた仮の値です。お題で試した結果は点に入れず、画像で載せています。</p></div>
 <div id="tabs" role="tablist"></div>
-<div id="bar" hidden><input type="search" id="q" aria-label="検索" placeholder="検索（例: 文字、商用）"><select id="sort" aria-label="並び順"><option value="">おすすめ度順</option><option value="new">新しい順</option><option value="cheap">API単価が安い順</option></select><label><input type="checkbox" id="gui">画面で使えるものだけ</label></div>
+<div id="bar" hidden><input type="search" id="q" aria-label="検索" placeholder="検索（例: 文字、商用）"><select id="sort" aria-label="並び順"><option value="">おすすめ度順</option><option value="new">新しい順</option><option value="cheap">API単価が安い順</option></select><label><input type="checkbox" id="gui">開発者向けを除く</label></div>
 </header>
 <div id="wrap"><table><thead><tr>
 <th>区分</th><th>モデル</th><th style="width:210px">特徴</th><th style="width:170px">コスト</th><th style="width:250px">始め方</th><th style="width:90px">API</th><th>お題1</th><th>お題2</th><th>お題3</th>
@@ -185,7 +189,7 @@ function list(){
  const all=models.filter(m=>m['ジャンル']==cat);
  asof(all);
  let r=all.filter(m=>(!$('gui').checked||!m.tag)&&(!q||Object.values(m).join(' ').toLowerCase().includes(q)));
- r.sort((a,b)=>so=='new'?(/^2/.test(b['リリース時期'])?b['リリース時期']:'').localeCompare(/^2/.test(a['リリース時期'])?a['リリース時期']:''):so=='cheap'?(a.usd??1e9)-(b.usd??1e9):!!a.tag-!!b.tag||b.pts-a.pts);
+ r.sort((a,b)=>so=='new'?(/^2/.test(b['リリース時期'])?b['リリース時期']:'').localeCompare(/^2/.test(a['リリース時期'])?a['リリース時期']:''):so=='cheap'?(a.usd??1e9)-(b.usd??1e9):b.pts-a.pts);
  $('count').textContent='全'+models.length+'モデルのうち、'+cat+'は'+all.length+'件（表示中 '+r.length+'件）';
  $('rows').replaceChildren(...r.map(m=>{const tr=mk('tr','',''),td=x=>{const d=mk('td','',x??'—');tr.append(d);return d};
   const n=td(''),b=mk('a','nm',m['モデル名']);b.href='#'+m.id;n.append(b,mk('small','',m['提供元']));if(m.tag)n.append(mk('span','wait',m.tag));
@@ -193,11 +197,14 @@ function list(){
   ['特徴','どこで使う','アプリの無料枠','アプリの月額','商用利用','投票順位（Elo）','リリース時期'].forEach(k=>td(m[k]));return tr}));
  $('none').hidden=r.length>0}
 const GROUPS=[['使い方',['どこで使う','始め方','アプリの無料枠','アプリの月額','商用利用','日本から使えるか']],['できること',['特徴','ジャンル別の仕様','リリース時期','投票順位（Elo）']],['API・自分のPCで使う場合',['APIの有無','APIの提供元・状態','APIの料金','APIの無料枠','重みの公開・ライセンス','必要なVRAM']],['情報の出どころ',['公式リンク','情報の出典','情報の確認日']]];
+// おすすめ度の内訳を横棒にする。「評判79（投票）・コスト71・…」の形を読む
+function bars(t){const d=mk('div','bars','');d.setAttribute('aria-label','おすすめ度の内訳（100点満点）');d.setAttribute('role','group');
+ for(const [,k,n,w] of t.matchAll(/([^・\d]+)(\d+)(（[^）]+）)?/g)){const b=mk('i','',''),f=mk('b','','');f.style.width=n+'%';b.append(f);d.append(mk('span','',({'コスト':'安さ','商用':'商用利用'}[k]||k)+(w||'')),b,mk('span','',n))}return d}
 function closeOne(){if(opened){opened.remove();opened=null}}
 function openOne(m){closeOne();const o=mk('div','big',''),p=mk('div','sheet','');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',m['モデル名']);
  p.append(mk('h2','',m['モデル名']),mk('small','',m['提供元']+' ・ '+m['ジャンル']+(m['区分']?' ・ '+m['区分']:'')));
  if(m.tag)p.append(document.createElement('br'),mk('span','wait',m.tag));
- p.append(mk('p','',starText(m)+' '+m.pts+'点'+(m.prov?'（暫定）':'')),mk('small','',m['内訳']));
+ p.append(mk('p','',starText(m)+' '+m.pts+'点'+(m.prov?'（暫定）':'')),bars(m['内訳']));
  const pics=[];for(let i=1;i<4;i++){const x=res(m['モデル名'],'画像'+i);if(m['ジャンル']=='画像')[['ポン出し',x.pon],['FB後',x.fb]].forEach(([l,u])=>u&&pics.push(['お題'+i+' '+l,u]))}
  if(pics.length){const g=mk('div','thumbs','');pics.forEach(([l,u])=>{const d=mk('div','',''),b=mk('button','shot',''),im=new Image();b.type='button';im.src=u;im.alt=m['モデル名']+' '+l;b.append(im);b.onclick=()=>zoom(im);d.append(b,mk('small','',l));g.append(d)});p.append(mk('h3','','お題の結果（無料版で作成）'),g)}
  GROUPS.forEach(([t,ks])=>{const dl=document.createElement('dl');ks.filter(k=>m[k]).forEach(k=>{const dd=mk('dd','','');if(/^https:\/\//.test(m[k])){const a=mk('a','',new URL(m[k]).hostname+' ↗');a.href=m[k];a.target='_blank';a.rel='noopener';a.style.color='inherit';dd.append(a)}else dd.textContent=m[k];dl.append(mk('dt','',k),dd)});if(dl.children.length)p.append(mk('h3','',t),dl)});
