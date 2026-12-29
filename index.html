@@ -85,6 +85,10 @@ table.wide .pair>div,table.wide .pair .shot,table.wide .pair .sample{width:108px
 .bars i{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bars i b{display:block;height:100%;border-radius:99px;background:var(--btn)}
 .bars span:nth-child(3n){text-align:right;font-weight:700}
+#list td.ptd{padding:0;height:1px}
+.pt{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;height:100%;min-height:44px;padding:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;vertical-align:top;cursor:pointer}
+.pt span{text-decoration:underline;text-underline-offset:3px}.pt small{display:block}
+.sheet.why{width:min(360px,100%)}.why small{display:block}
 </style>
 </head>
 <body>
@@ -93,7 +97,7 @@ table.wide .pair>div,table.wide .pair .shot,table.wide .pair .sample{width:108px
 <h1 id="title"></h1>
 <div id="lead1"><p>用途別に絞った早見表。料金は<span class="asof"></span>に確認した情報です。始め方は実機で確認しておらず、出力の検証もまだです（仮版）。</p>
 <p id="freenote">お題の画像は、各サービスの無料版で作成しました（2026年12月24日）。有料版や設定によって仕上がりが変わる可能性があります。</p></div>
-<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと、全部の情報が開きます。料金と使い方は<span class="asof"></span>に集めた情報です。</p><p>おすすめ度は、評判35%・安さ25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安で、実際に試した評価ではありません。星は、同じ組のモデルの中での順位です（読み上げ・音楽・効果音はまとめて1組）。</p><p>評判は、生成結果を見比べる<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener" style="color:inherit">Artificial Analysis</a>の投票から付けた点です（読み上げは英語の投票）。投票がないものは、公開情報から付けた仮の値です。お題で試した結果は点に入れず、画像で載せています。</p></div>
+<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと全部の情報が、★を押すと点の内訳が開きます。料金と使い方は<span class="asof"></span>に集めた情報です。</p><p>おすすめ度は、評判35%・安さ25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安で、実際に試した評価ではありません。星は、同じ組のモデルの中での順位です（読み上げ・音楽・効果音はまとめて1組）。</p><p>評判は、生成結果を見比べる<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener" style="color:inherit">Artificial Analysis</a>の投票から付けた点です（読み上げは英語の投票）。投票がないものは、公開情報から付けた仮の値です。お題で試した結果は点に入れず、画像で載せています。</p></div>
 <div id="tabs" role="tablist"></div>
 <div id="bar" hidden><input type="search" id="q" aria-label="検索" placeholder="検索（例: 文字、商用）"><select id="sort" aria-label="並び順"><option value="">おすすめ度順</option><option value="new">新しい順</option><option value="cheap">API単価が安い順</option></select><label><input type="checkbox" id="gui">開発者向けを除く</label></div>
 </header>
@@ -193,13 +197,18 @@ function list(){
  $('count').textContent='全'+models.length+'モデルのうち、'+cat+'は'+all.length+'件（表示中 '+r.length+'件）';
  $('rows').replaceChildren(...r.map(m=>{const tr=mk('tr','',''),td=x=>{const d=mk('td','',x??'—');tr.append(d);return d};
   const n=td(''),b=mk('a','nm',m['モデル名']);b.href='#'+m.id;n.append(b,mk('small','',m['提供元']));if(m.tag)n.append(mk('span','wait',m.tag));
-  const s=td(starText(m)+' '+m.pts+'点');if(m.prov)s.append(mk('small','','暫定'));
+  const s=td(''),sb=mk('button','pt','');s.className='ptd';sb.type='button';sb.setAttribute('aria-label',m['モデル名']+' おすすめ度の内訳を見る（'+m.pts+'点）');sb.append(mk('span','',starText(m)+' '+m.pts+'点'));if(m.prov)sb.append(mk('small','','暫定'));sb.onclick=()=>why(m,sb);s.append(sb);
   ['特徴','どこで使う','アプリの無料枠','アプリの月額','商用利用','投票順位（Elo）','リリース時期'].forEach(k=>td(m[k]));return tr}));
  $('none').hidden=r.length>0}
 const GROUPS=[['使い方',['どこで使う','始め方','アプリの無料枠','アプリの月額','商用利用','日本から使えるか']],['できること',['特徴','ジャンル別の仕様','リリース時期','投票順位（Elo）']],['API・自分のPCで使う場合',['APIの有無','APIの提供元・状態','APIの料金','APIの無料枠','重みの公開・ライセンス','必要なVRAM']],['情報の出どころ',['公式リンク','情報の出典','情報の確認日']]];
 // おすすめ度の内訳を横棒にする。「評判79（投票）・コスト71・…」の形を読む
 function bars(t){const d=mk('div','bars','');d.setAttribute('aria-label','おすすめ度の内訳（100点満点）');d.setAttribute('role','group');
  for(const [,k,n,w] of t.matchAll(/([^・\d]+)(\d+)(（[^）]+）)?/g)){const b=mk('i','',''),f=mk('b','','');f.style.width=n+'%';b.append(f);d.append(mk('span','',({'コスト':'安さ','商用':'商用利用'}[k]||k)+(w||'')),b,mk('span','',n))}return d}
+// ★と点を押したときに、内訳だけを小さく出す
+function why(m,from){const o=mk('div','big',''),p=mk('div','sheet why','');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',m['モデル名']+' おすすめ度の内訳');
+ p.append(mk('h2','',m['モデル名']),mk('p','',starText(m)+' '+m.pts+'点'+(m.prov?'（暫定）':'')),bars(m['内訳']),mk('small','',m['内訳'].includes('（投票）')?'評判は、Artificial Analysisの投票から付けた点です。'+(m['ジャンル']=='読み上げ'?'英語の投票です。':''):'評判は、投票がないため公開情報から付けた仮の値です。'));
+ const c=mk('button','close','閉じる'),end=()=>{o.remove();removeEventListener('hashchange',end);from.focus({preventScroll:true})};c.type='button';c.onclick=end;o.onclick=e=>{if(e.target==o)end()};o.onkeydown=e=>{if(e.key=='Escape')end();if(e.key=='Tab'){e.preventDefault();c.focus()}};
+ addEventListener('hashchange',end);p.append(c);o.append(p);document.body.append(o);c.focus({preventScroll:true})}
 function closeOne(){if(opened){opened.remove();opened=null}}
 function openOne(m){closeOne();const o=mk('div','big',''),p=mk('div','sheet','');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',m['モデル名']);
  p.append(mk('h2','',m['モデル名']),mk('small','',m['提供元']+' ・ '+m['ジャンル']+(m['区分']?' ・ '+m['区分']:'')));
