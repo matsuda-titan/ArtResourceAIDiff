@@ -15,7 +15,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Maru Goth
 header{padding:24px 16px 16px}
 h1{font-size:24px;margin:0 0 6px;font-weight:700}
 header p{margin:0 0 4px;color:var(--sub);font-size:13px}
-.how{margin-top:12px;display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:13.5px;font-weight:500}
 #tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 #tabs button{font:700 14px/1.4 inherit;font-family:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:6px 16px}
 #tabs button[aria-selected=true]{background:var(--head);color:var(--headink)}
@@ -88,10 +87,9 @@ table.wide .pair>div,table.wide .pair .shot,table.wide .pair .sample{width:108px
 <header>
 <nav id="views" aria-label="表の切り替え"><a href="#hayami">早見表</a><a href="#all">詳細版</a></nav>
 <h1 id="title"></h1>
-<div id="lead1"><p>用途別に絞った早見表。料金は2026年12月時点の情報です。始め方は実機で確認しておらず、出力の検証もまだです（仮版）。</p>
-<p id="freenote">お題の画像は、各サービスの無料版で作成しました（2026年12月時点）。有料版や設定によって仕上がりが変わる可能性があります。</p>
-<div class="how">「始め方」のボタンから各社のページへ進めます。「ローカル無料」はインストールが必要です。</div></div>
-<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと、全部の情報が開きます。料金と使い方は2026年12月時点で集めた情報で、実際に試した評価ではありません。</p><p>おすすめ度は、品質35%・コスト25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安です。画面で使えるモデルの中の順位で星を付けています。投票データがないものは「暫定」です。</p></div>
+<div id="lead1"><p>用途別に絞った早見表。料金は<span class="asof"></span>に確認した情報です。始め方は実機で確認しておらず、出力の検証もまだです（仮版）。</p>
+<p id="freenote">お題の画像は、各サービスの無料版で作成しました（2026年12月24日）。有料版や設定によって仕上がりが変わる可能性があります。</p></div>
+<div id="lead2" hidden><p id="count"></p><p>モデル名を押すと、全部の情報が開きます。料金と使い方は<span class="asof"></span>に集めた情報です。</p><p>おすすめ度は、評判35%・コスト25%・無料枠12.5%・商用利用12.5%・新しさ15%で付けた目安で、実際に試した評価ではありません。画面で使えるモデルの中の順位で星を付けています。</p><p>評判は、生成結果を見比べる<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener" style="color:inherit">Artificial Analysis</a>の投票から付けた点です（読み上げは英語の投票）。投票がないものは、公開情報から付けた仮の値です。お題で試した結果は点に入れず、画像で載せています。</p></div>
 <div id="tabs" role="tablist"></div>
 <div id="bar" hidden><input type="search" id="q" aria-label="検索" placeholder="検索（例: 文字、商用）"><select id="sort" aria-label="並び順"><option value="">おすすめ度順</option><option value="new">新しい順</option><option value="cheap">API単価が安い順</option></select><label><input type="checkbox" id="gui">画面で使えるものだけ</label></div>
 </header>
@@ -139,6 +137,7 @@ function show(i){
  odaiHead(cat);
  document.getElementById('freenote').hidden=cat!='画像';
  if(view=='list')return list();
+ asof(models.filter(m=>rows.some(x=>x[11]==m.id)));
  document.getElementById('title').textContent=cat+'生成AI おすすめ'+rows.length+'選';
  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i==j));
  tb.replaceChildren(...rows.map(r=>{
@@ -171,6 +170,10 @@ function show(i){
   cell().append(pair)}
   return tr}));
 }
+const day=d=>{const[y,m,n]=d.split('-');return y+'年'+ +m+'月'+ +n+'日'};
+// 表示中のモデルの「情報の確認日」から、いちばん古い日と新しい日を出す
+function asof(ms){const d=ms.map(m=>m['情報の確認日']).filter(Boolean).sort(),a=d[0],b=d[d.length-1];
+ document.querySelectorAll('.asof').forEach(e=>e.textContent=!a?'日付未確認':a==b?day(a):day(a)+'〜'+(a.slice(0,7)==b.slice(0,7)?+b.slice(8)+'日':a.slice(0,4)==b.slice(0,4)?day(b).slice(5):day(b)))}
 let view='hayami',opened=null;
 const $=i=>document.getElementById(i);
 CATS.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=c;b.onclick=()=>{$('wrap').scrollLeft=$('list').scrollLeft=0;show(i)};tabs.append(b)});
@@ -180,6 +183,7 @@ function list(){
  $('title').textContent=cat+'生成AI 詳細版';
  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',cur==j));
  const all=models.filter(m=>m['ジャンル']==cat);
+ asof(all);
  let r=all.filter(m=>(!$('gui').checked||!m.tag)&&(!q||Object.values(m).join(' ').toLowerCase().includes(q)));
  r.sort((a,b)=>so=='new'?(/^2/.test(b['リリース時期'])?b['リリース時期']:'').localeCompare(/^2/.test(a['リリース時期'])?a['リリース時期']:''):so=='cheap'?(a.usd??1e9)-(b.usd??1e9):!!a.tag-!!b.tag||b.pts-a.pts);
  $('count').textContent='全'+models.length+'モデルのうち、'+cat+'は'+all.length+'件（表示中 '+r.length+'件）';
